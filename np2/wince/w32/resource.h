@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Developer Studio generated include file.
-// Used by akira.rc
+// Used by np2.rc
 //
 #define IDI_ICON1                       101
 
