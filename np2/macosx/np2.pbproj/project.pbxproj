@@ -249,6 +249,7 @@
 		};
 		20286C32FDCF999611CA2CEA = {
 			children = (
+				9668883E05EFDE2500C9A4EE,
 				967C947A05591C6800000103,
 				20286C33FDCF999611CA2CEA,
 				0249A669FF388E3911CA2CEA,
@@ -536,6 +537,7 @@
 		20286C35FDCF999611CA2CEA = {
 			buildActionMask = 2147483647;
 			files = (
+				9668899805F0892600C9A4EE,
 			);
 			isa = PBXHeadersBuildPhase;
 			runOnlyForDeploymentPostprocessing = 0;
@@ -758,6 +760,7 @@
 				9621596805C3C2630070042E,
 				966AF3F605ED13B6000E305F,
 				966AF3FF05ED13DD000E305F,
+				9668899705F0892600C9A4EE,
 			);
 			isa = PBXSourcesBuildPhase;
 			runOnlyForDeploymentPostprocessing = 0;
@@ -770,6 +773,7 @@
 				96A2026E0549B38300000102,
 				9608400D054ED1E900000103,
 				967C947B05591C6800000103,
+				9668883F05EFDE2500C9A4EE,
 			);
 			isa = PBXFrameworksBuildPhase;
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1065,6 +1069,48 @@
 		};
 		9645C2E005BFA3B90090B4FD = {
 			fileRef = 9645C2D805BFA3B90090B4FD;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		9668883E05EFDE2500C9A4EE = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = CoreMIDI.framework;
+			path = /System/Library/Frameworks/CoreMIDI.framework;
+			refType = 0;
+			sourceTree = "<absolute>";
+		};
+		9668883F05EFDE2500C9A4EE = {
+			fileRef = 9668883E05EFDE2500C9A4EE;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		9668899505F0892600C9A4EE = {
+			fileEncoding = "-2147483647";
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.cpp.cpp;
+			path = cmmidi.cpp;
+			refType = 4;
+			sourceTree = "<group>";
+		};
+		9668899605F0892600C9A4EE = {
+			fileEncoding = "-2147483647";
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			path = cmmidi.h;
+			refType = 4;
+			sourceTree = "<group>";
+		};
+		9668899705F0892600C9A4EE = {
+			fileRef = 9668899505F0892600C9A4EE;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		9668899805F0892600C9A4EE = {
+			fileRef = 9668899605F0892600C9A4EE;
 			isa = PBXBuildFile;
 			settings = {
 			};
@@ -2117,6 +2163,8 @@
 			children = (
 				967C9221055778CB00000103,
 				967C921E055778CB00000103,
+				9668899505F0892600C9A4EE,
+				9668899605F0892600C9A4EE,
 				967C9233055778CB00000103,
 				967C923D055778CB00000103,
 				967C923F055778CB00000103,
