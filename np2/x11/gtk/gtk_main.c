@@ -38,6 +38,7 @@
 #include "mousemng.h"
 #include "scrnmng.h"
 #include "soundmng.h"
+#include "taskmng.h"
 
 #include "gtk/xnp2.h"
 #include "gtk/gtk_keyboard.h"
@@ -64,23 +65,35 @@
 
 
 /*
+ - Signal: gboolean GtkWidget::configure_event(GtkWidget *widget,
+          GdkEventConfigure *event, gpointer user_data)
+*/
+static gboolean
+configure(GtkWidget *w, GdkEventConfigure *ev, gpointer p)
+{
+
+	UNUSED(ev);
+	UNUSED(p);
+
+	gdk_draw_rectangle(w->window, w->style->black_gc, TRUE,
+	    0, 0, w->allocation.width, w->allocation.height);
+
+	return TRUE;
+}
+
+/*
  - Signal: gboolean GtkWidget::expose_event(GtkWidget *widget,
           GdkEventExpose *event, gpointer user_data)
 */
 static gboolean
 expose(GtkWidget *w, GdkEventExpose *ev, gpointer p)
 {
-	RECT_T r;
 
 	UNUSED(w);
 	UNUSED(p);
 
 	if (ev->count == 0) {
-		r.left = ev->area.x;
-		r.top = ev->area.y;
-		r.right = ev->area.width;
-		r.bottom = ev->area.height;
-		scrnmng_draw(&r);
+		scrndraw_redraw();
 	}
 	return TRUE;
 }
@@ -169,22 +182,6 @@ button_release(GtkWidget *w, GdkEventButton *ev, gpointer p)
 		mouse_btn(MOUSE_RIGHTUP);
 		break;
 	}
-	return TRUE;
-}
-
-/*
- - Signal: gboolean GtkWidget::enter_notify_event (GtkWidget *widget,
-          GdkEventCrossing *event, gpointer user_data)
-*/
-static gboolean
-enter_notify(GtkWidget *w, GdkEventCrossing *ev, gpointer p)
-{
-
-	UNUSED(w);
-	UNUSED(p);
-	UNUSED(ev);
-
-	scrndraw_redraw();
 	return TRUE;
 }
 
@@ -298,10 +295,10 @@ gui_gtk_widget_create(void)
 	gtk_signal_connect(GTK_OBJECT(window), "button_release_event",
 	    GTK_SIGNAL_FUNC(button_release), NULL);
 
+	gtk_signal_connect(GTK_OBJECT(drawarea), "configure_event",
+	    GTK_SIGNAL_FUNC(configure), NULL);
 	gtk_signal_connect(GTK_OBJECT(drawarea), "expose_event",
 	    GTK_SIGNAL_FUNC(expose), NULL);
-	gtk_signal_connect(GTK_OBJECT(drawarea), "enter_notify_event",
-	    GTK_SIGNAL_FUNC(enter_notify), NULL);
 }
 
 static void
@@ -331,6 +328,7 @@ void
 gui_gtk_widget_quit(void)
 {
 
+	taskmng_exit();
 	gtk_main_quit();
 }
 
@@ -338,7 +336,9 @@ void
 gui_gtk_event_process(void)
 {
 
-	/* XXX: Nothing to do */
+	if (taskmng_isavail() && gdk_events_pending()) {
+		gtk_main_iteration_do(FALSE);
+	}
 }
 
 void
