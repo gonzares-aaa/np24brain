@@ -47,6 +47,7 @@ INCLUDEPATH+= . .. ../.. ../../common ../../generic
 INCLUDEPATH+= ../../bios ../../cbus ../../fdd ../../font
 INCLUDEPATH+= ../../io ../../lio ../../vram
 INCLUDEPATH+= ../../sound ../../sound/vermouth
+INCLUDEPATH+= ../debug
 INCLUDEPATH+= ../../i286c
 
 SOURCES+= ../../i286c/i286c.c ../../i286c/i286c_mn.c ../../i286c/i286c_ea.c \
@@ -114,8 +115,8 @@ SOURCES+= ../../vram/vram.c ../../vram/scrndraw.c ../../vram/sdraw.c \
           ../../vram/maketgrp.c ../../vram/makegrph.c ../../vram/scrnbmp.c
 
 SOURCES+= ../dosio.c ../ini.c ../trace.c ../cmmidi.c ../np2.c ../toolkit.c \
-          ../commng.c ../joymng.c ../soundmng.c ../sysmng.c ../taskmng.c \
-          ../timemng.c \
+          ../commng.c ../drawmng.c ../joymng.c ../kbdmng.c ../soundmng.c \
+	  ../sysmng.c ../taskmng.c ../timemng.c \
           ../main.c
 
 SOURCES+= ../snddrv/esd.c ../snddrv/netbsd.c ../snddrv/oss.c ../snddrv/sdl.c
