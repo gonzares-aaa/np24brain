@@ -37,6 +37,7 @@
 			/>
 			<Tool
 				Name="NASM"
+				IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 			/>
 			<Tool
 				Name="VCCustomBuildTool"
@@ -121,6 +122,7 @@
 			/>
 			<Tool
 				Name="YASM"
+				IncludePaths=".\x64;..\i286c\x64;..\io\x64"
 			/>
 			<Tool
 				Name="VCXMLDataGeneratorTool"
@@ -149,6 +151,7 @@
 			/>
 			<Tool
 				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_WIN64;_UNICODE;UNICODE"
 			/>
 			<Tool
 				Name="VCPreLinkEventTool"
@@ -196,6 +199,7 @@
 			/>
 			<Tool
 				Name="NASM"
+				IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 			/>
 			<Tool
 				Name="VCCustomBuildTool"
@@ -283,6 +287,7 @@
 			/>
 			<Tool
 				Name="YASM"
+				IncludePaths=".\x64;..\i286c\x64;..\io\x64"
 			/>
 			<Tool
 				Name="VCXMLDataGeneratorTool"
@@ -311,6 +316,7 @@
 			/>
 			<Tool
 				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_WIN64;_UNICODE;UNICODE"
 			/>
 			<Tool
 				Name="VCPreLinkEventTool"
@@ -1071,27 +1077,11 @@
 					RelativePath="..\i286x\memory.x86"
 					>
 					<FileConfiguration
-						Name="Debug|Win32"
-						>
-						<Tool
-							Name="NASM"
-							IncludePaths=".\x86\;..\i286x\;..\io\x86\"
-						/>
-					</FileConfiguration>
-					<FileConfiguration
 						Name="Debug|x64"
 						ExcludedFromBuild="true"
 						>
 						<Tool
 							Name="NASM"
-						/>
-					</FileConfiguration>
-					<FileConfiguration
-						Name="Release|Win32"
-						>
-						<Tool
-							Name="NASM"
-							IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 						/>
 					</FileConfiguration>
 					<FileConfiguration
@@ -1898,27 +1888,11 @@
 							/>
 						</FileConfiguration>
 						<FileConfiguration
-							Name="Debug|x64"
-							>
-							<Tool
-								Name="YASM"
-								IncludePaths=".\x64;..\i286c\x64;..\io\x64"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
 							Name="Release|Win32"
 							ExcludedFromBuild="true"
 							>
 							<Tool
 								Name="YASM"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Release|x64"
-							>
-							<Tool
-								Name="YASM"
-								IncludePaths=".\x64;..\i286c\x64;..\io\x64"
 							/>
 						</FileConfiguration>
 					</File>
@@ -1990,27 +1964,11 @@
 						RelativePath="..\mem\x86\dmax86.x86"
 						>
 						<FileConfiguration
-							Name="Debug|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
 							Name="Debug|x64"
 							ExcludedFromBuild="true"
 							>
 							<Tool
 								Name="NASM"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Release|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 							/>
 						</FileConfiguration>
 						<FileConfiguration
@@ -2026,27 +1984,11 @@
 						RelativePath=".\x86\makegrph.x86"
 						>
 						<FileConfiguration
-							Name="Debug|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
 							Name="Debug|x64"
 							ExcludedFromBuild="true"
 							>
 							<Tool
 								Name="NASM"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Release|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 							/>
 						</FileConfiguration>
 						<FileConfiguration
@@ -2062,27 +2004,11 @@
 						RelativePath="..\mem\x86\memegc.x86"
 						>
 						<FileConfiguration
-							Name="Debug|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
 							Name="Debug|x64"
 							ExcludedFromBuild="true"
 							>
 							<Tool
 								Name="NASM"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Release|Win32"
-							>
-							<Tool
-								Name="NASM"
-								IncludePaths=".\x86\;..\i286x\;..\io\x86\"
 							/>
 						</FileConfiguration>
 						<FileConfiguration
