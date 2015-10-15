@@ -5,6 +5,7 @@
 
 #include "compiler.h"
 #include "externalopna.h"
+#include "np2.h"
 #include "c86ctl\c86ctlif.h"
 #include "rebirth\rebirth.h"
 #include "romeo\juliet.h"
@@ -16,6 +17,7 @@ CExternalOpna CExternalOpna::sm_instance;
  */
 CExternalOpna::CExternalOpna()
 	: m_module(NULL)
+	, m_bHasADPCM(false)
 	, m_cPsgMix(0x3f)
 {
 	memset(m_cAlgorithm, 0, sizeof(m_cAlgorithm));
@@ -27,33 +29,40 @@ CExternalOpna::CExternalOpna()
  */
 void CExternalOpna::Initialize()
 {
+	IExternalChip* pModule;
+
 	// ROMEO
-	IExtendModule* pModule = new CJuliet;
-	if (pModule->Initialize())
+	if (np2oscfg.useromeo)
 	{
-		m_module = pModule;
-		return;
+		pModule = new CJuliet;
+		if (pModule->Initialize())
+		{
+			m_module = pModule;
+//			m_bHasADPCM = pModule->HasADPCM();
+			return;
+		}
+		delete pModule;
 	}
-	delete pModule;
 
 	// G.I.M.I.C / C86BOX
 	pModule = new C86CtlIf;
 	if (pModule->Initialize())
 	{
 		m_module = pModule;
+		m_bHasADPCM = pModule->HasADPCM();
 		return;
 	}
-	delete pModule;	
+	delete pModule;
 
 	// RE:birth
 	pModule = new CRebirth;
 	if (pModule->Initialize())
 	{
 		m_module = pModule;
+		m_bHasADPCM = pModule->HasADPCM();
 		return;
 	}
 	delete pModule;
-
 }
 
 /**
@@ -61,8 +70,9 @@ void CExternalOpna::Initialize()
  */
 void CExternalOpna::Deinitialize()
 {
-	IExtendModule* pModule = m_module;
+	IExternalChip* pModule = m_module;
 	m_module = NULL;
+	m_bHasADPCM = false;
 	if (pModule)
 	{
 		pModule->Deinitialize();
