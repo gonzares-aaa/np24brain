@@ -41,7 +41,7 @@ static const DMAPROC dmaproc[] = {
 #if !defined(DISABLE_SOUND)
 		{dma_dummyout,		dma_dummyin,		cs4231dmafunc},		// CS4231
 #else
-		{dma_dummyout,		dma_dummyin,		dma_dummyproc},		// SASI
+		{dma_dummyout,		dma_dummyin,		dma_dummyproc},		// CS4231
 #endif
 };
 
