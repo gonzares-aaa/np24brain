@@ -1,5 +1,4 @@
 #include	"compiler.h"
-#include	"dosio.h"
 #include	"cpucore.h"
 #include	"pccore.h"
 #include	"iocore.h"
@@ -15,6 +14,8 @@
 // #define	BEEPLOG
 
 #if defined(BEEPLOG)
+#include "dosio.h"
+
 static struct {
 	FILEH	fh;
 	UINT	events;
