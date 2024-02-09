@@ -7,36 +7,36 @@ static const NP2FHDR np2flagdef = {
 						NP2STATUS_VERSION};
 
 static const PROCTBL evtproc[] = {
-			{PROCID('e','s','c','0'), screendisp},
-			{PROCID('e','s','c','1'), screenvsync},
-			{PROCID('e','p','i','t'), systimer},
-			{PROCID('e','b','e','p'), beeponeshot},
-			{PROCID('e','r','s','1'), rs232ctimer},
-			{PROCID('e','m','u','s'), mouseint},
-			{PROCID('e','k','e','y'), keyboard_callback},
-			{PROCID('e','p','i','c'), picmask},
-			{PROCID('e','g','s','w'), gdcslavewait},
-			{PROCID('e','f','b','o'), fdbiosout},
-			{PROCID('e','f','i','w'), fdc_intwait},
-			{PROCID('e','m','d','0'), midiwaitout},
-			{PROCID('e','m','d','1'), midiint},
+			{PROCID('e','s','c','0'), (void *)screendisp},
+			{PROCID('e','s','c','1'), (void *)screenvsync},
+			{PROCID('e','p','i','t'), (void *)systimer},
+			{PROCID('e','b','e','p'), (void *)beeponeshot},
+			{PROCID('e','r','s','1'), (void *)rs232ctimer},
+			{PROCID('e','m','u','s'), (void *)mouseint},
+			{PROCID('e','k','e','y'), (void *)keyboard_callback},
+			{PROCID('e','p','i','c'), (void *)picmask},
+			{PROCID('e','g','s','w'), (void *)gdcslavewait},
+			{PROCID('e','f','b','o'), (void *)fdbiosout},
+			{PROCID('e','f','i','w'), (void *)fdc_intwait},
+			{PROCID('e','m','d','0'), (void *)midiwaitout},
+			{PROCID('e','m','d','1'), (void *)midiint},
 #if !defined(DISABLE_SOUND)
-			{PROCID('e','m','g','n'), musicgenint},
-			{PROCID('e','f','m','a'), fmport_a},
-			{PROCID('e','f','m','b'), fmport_b},
-			{PROCID('e','c','s','d'), cs4231_dma},
-			{PROCID('e','p','8','6'), pcm86_cb},
-			{PROCID('e','a','m','d'), amd98int},
+			{PROCID('e','m','g','n'), (void *)musicgenint},
+			{PROCID('e','f','m','a'), (void *)fmport_a},
+			{PROCID('e','f','m','b'), (void *)fmport_b},
+			{PROCID('e','c','s','d'), (void *)cs4231_dma},
+			{PROCID('e','p','8','6'), (void *)pcm86_cb},
+			{PROCID('e','a','m','d'), (void *)amd98int},
 #endif
 #if defined(SUPPORT_SASI)
-			{PROCID('e','s','a','s'), sasiioint},
+			{PROCID('e','s','a','s'), (void *)sasiioint},
 #endif
 #if defined(SUPPORT_SCSI)
-			{PROCID('e','s','c','s'), scsiioint},
+			{PROCID('e','s','c','s'), (void *)scsiioint},
 #endif
 #if defined(SUPPORT_PC9861K)
-			{PROCID('e','p','k','1'), pc9861ch1cb},
-			{PROCID('e','p','k','2'), pc9861ch2cb},
+			{PROCID('e','p','k','1'), (void *)pc9861ch1cb},
+			{PROCID('e','p','k','2'), (void *)pc9861ch2cb},
 #endif
 };
 
@@ -67,19 +67,19 @@ static const ENUMTBL evtnum[] = {
 };
 
 static const PROCTBL dmaproc[] = {
-			{PROCID('d','o','d','m'), dma_dummyout},
-			{PROCID('d','i','d','m'), dma_dummyin},
-			{PROCID('d','e','d','m'), dma_dummyproc},
-			{PROCID('d','o','f','d'), fdc_dataread},
-			{PROCID('d','i','f','d'), fdc_datawrite},
-			{PROCID('d','e','f','d'), fdc_dmafunc},
+			{PROCID('d','o','d','m'), (void *)dma_dummyout},
+			{PROCID('d','i','d','m'), (void *)dma_dummyin},
+			{PROCID('d','e','d','m'), (void *)dma_dummyproc},
+			{PROCID('d','o','f','d'), (void *)fdc_dataread},
+			{PROCID('d','i','f','d'), (void *)fdc_datawrite},
+			{PROCID('d','e','f','d'), (void *)fdc_dmafunc},
 #if !defined(DISABLE_SOUND)
-			{PROCID('d','e','c','s'), cs4231dmafunc},
+			{PROCID('d','e','c','s'), (void *)cs4231dmafunc},
 #endif
 #if defined(SUPPORT_SASI)
-			{PROCID('d','o','s','a'), sasi_dataread},
-			{PROCID('d','i','s','a'), sasi_datawrite},
-			{PROCID('d','e','s','a'), sasi_dmafunc},
+			{PROCID('d','o','s','a'), (void *)sasi_dataread},
+			{PROCID('d','i','s','a'), (void *)sasi_datawrite},
+			{PROCID('d','e','s','a'), (void *)sasi_dmafunc},
 #endif
 	};
 
