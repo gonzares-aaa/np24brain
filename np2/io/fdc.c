@@ -134,12 +134,12 @@ static void fdc_timeoutset(void) {
 
 static BOOL FDC_DriveCheck(BOOL protectcheck) {
 
-	if (!fddfile[fdc.us].fname[0]) {
+	if (!fdd_diskready(fdc.us)) {
 		fdc.stat[fdc.us] = FDCRLT_IC0 | FDCRLT_NR | (fdc.hd << 2) | fdc.us;
 		fdcsend_error7();
 		return(FALSE);
 	}
-	else if ((protectcheck) && (fddfile[fdc.us].protect)) {
+	else if ((protectcheck) && (fdd_diskprotect(fdc.us))) {
 		fdc.stat[fdc.us] = FDCRLT_IC0 | FDCRLT_NW | (fdc.hd << 2) | fdc.us;
 		fdcsend_error7();
 		return(FALSE);
@@ -239,10 +239,10 @@ static void FDC_SenseDeviceStatus(void) {				// cmd: 04
 				if (!fdc.treg[fdc.us]) {
 					fdc.buf[0] |= 0x10;
 				}
-				if (fddfile[fdc.us].fname[0]) {
+				if (fdd_diskready(fdc.us)) {
 					fdc.buf[0] |= 0x20;
 				}
-				if (fddfile[fdc.us].protect) {
+				if (fdd_diskprotect(fdc.us)) {
 					fdc.buf[0] |= 0x40;
 				}
 			}
@@ -401,7 +401,7 @@ static void FDC_Recalibrate(void) {						// cmd: 07
 			if (!(fdc.equip & (1 << fdc.us))) {
 				fdc.stat[fdc.us] |= FDCRLT_NR | FDCRLT_IC0;
 			}
-			else if (!fddfile[fdc.us].fname[0]) {
+			else if (!fdd_diskready(fdc.us)) {
 				fdc.stat[fdc.us] |= FDCRLT_NR;
 			}
 			else {
@@ -549,7 +549,7 @@ static void FDC_Seek(void) {							// cmd: 0f
 			fdc.stat[fdc.us] = (fdc.hd << 2) | fdc.us;
 			fdc.stat[fdc.us] |= FDCRLT_SE;
 			if ((!(fdc.equip & (1 << fdc.us))) ||
-				(!fddfile[fdc.us].fname[0])) {
+				(!fdd_diskready(fdc.us))) {
 				fdc.stat[fdc.us] |= FDCRLT_NR | FDCRLT_IC0;
 			}
 			else {
