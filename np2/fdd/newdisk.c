@@ -6,6 +6,7 @@
 #include	"newdisk.h"
 #include	"fddfile.h"
 #include	"sxsi.h"
+#include	"sxsihdd.h"
 #include	"hddboot.res"
 
 

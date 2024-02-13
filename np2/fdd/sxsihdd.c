@@ -5,6 +5,7 @@
 #include	"cpucore.h"
 #include	"pccore.h"
 #include	"sxsi.h"
+#include	"sxsihdd.h"
 
 const char sig_vhd[8] = "VHD1.00";
 const char sig_nhd[15] = "T98HDDIMAGE.R0";
