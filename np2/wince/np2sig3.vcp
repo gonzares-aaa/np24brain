@@ -378,15 +378,6 @@ DEP_CPP_UCS2U=\
 	"..\common\rect.h"\
 	".\wce\compiler.h"\
 	
-
-!IF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release JP"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release World"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Debug"
-
-!ENDIF 
-
 # End Source File
 # Begin Source File
 
@@ -400,15 +391,6 @@ DEP_CPP_UTF8U=\
 	"..\common\rect.h"\
 	".\wce\compiler.h"\
 	
-
-!IF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release JP"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release World"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Debug"
-
-!ENDIF 
-
 # End Source File
 # End Group
 # Begin Group "cpu"
@@ -6269,15 +6251,6 @@ DEP_CPP_OEMTE=\
 	".\oemtext.h"\
 	".\wce\compiler.h"\
 	
-
-!IF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release JP"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Release World"
-
-!ELSEIF  "$(CFG)" == "np2sig3 - Win32 (WCE ARMV4I) Debug"
-
-!ENDIF 
-
 # End Source File
 # Begin Source File
 
