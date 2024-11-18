@@ -72,7 +72,7 @@ const PFTBL		*tblterm;
 	UINT		count;
 } _PFARG, *PFARG;
 
-static BOOL inireadcb(void *arg, const OEMCHAR *para,
+static BRESULT inireadcb(void *arg, const OEMCHAR *para,
 									const OEMCHAR *key, const OEMCHAR *data) {
 
 const PFTBL	*p;

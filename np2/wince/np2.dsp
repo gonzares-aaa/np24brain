@@ -293,6 +293,10 @@ SOURCE=..\CODECNV\UTF8UCS2.C
 # PROP Default_Filter ""
 # Begin Source File
 
+SOURCE=..\I286C\CPUMEM.C
+# End Source File
+# Begin Source File
+
 SOURCE=..\I286C\I286C.C
 # End Source File
 # Begin Source File
@@ -326,10 +330,6 @@ SOURCE=..\I286C\I286C_RP.C
 # Begin Source File
 
 SOURCE=..\I286C\I286C_SF.C
-# End Source File
-# Begin Source File
-
-SOURCE=..\I286C\MEMORY.C
 # End Source File
 # Begin Source File
 
@@ -629,11 +629,11 @@ SOURCE=..\VRAM\PALETTES.C
 # End Source File
 # Begin Source File
 
-SOURCE=..\VRAM\SCRNBMP.C
+SOURCE=..\VRAM\SCRNDRAW.C
 # End Source File
 # Begin Source File
 
-SOURCE=..\VRAM\SCRNDRAW.C
+SOURCE=..\VRAM\SCRNSAVE.C
 # End Source File
 # Begin Source File
 
@@ -729,7 +729,7 @@ SOURCE=..\SOUND\FMBOARD.C
 # End Source File
 # Begin Source File
 
-SOURCE=..\SOUND\FMTIMER.C
+SOURCE=..\SOUND\OPNA.C
 # End Source File
 # Begin Source File
 
@@ -741,11 +741,19 @@ SOURCE=..\SOUND\OPNGENG.C
 # End Source File
 # Begin Source File
 
+SOURCE=..\SOUND\OPNTIMER.C
+# End Source File
+# Begin Source File
+
 SOURCE=..\SOUND\PCM86C.C
 # End Source File
 # Begin Source File
 
 SOURCE=..\SOUND\PCM86G.C
+# End Source File
+# Begin Source File
+
+SOURCE=..\SOUND\PCMMIX.C
 # End Source File
 # Begin Source File
 

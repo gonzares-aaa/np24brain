@@ -11,7 +11,7 @@ FREQ_BITS		equ		20
 ENVTBL_BIT		equ		14
 SINTBL_BIT		equ		14
 
-TL_BITS			equ		(FREQ_BITS+2)
+TL_BITS			equ		(FREQ_BITS + 2)
 OPM_OUTSB		equ		(TL_BITS + 2 - 16)
 
 SIN_ENT			equ		(1 << SIN_BITS)
@@ -26,7 +26,6 @@ EM_DECAY1		equ		3
 EM_DECAY2		equ		2
 EM_RELEASE		equ		1
 EM_OFF			equ		0
-
 
 
 ; s_detune1			equ		0
@@ -52,7 +51,7 @@ S1_ENVINCDECAY2		equ		64
 ; s_env_inc_release	equ		68
 S_SIZE				equ		72
 
-; C_algorithm		equ		(S_SIZE * 4 + 0)
+; c_algorithm		equ		(S_SIZE * 4 + 0)
 C_FEEDBACK			equ		(S_SIZE * 4 + 1)
 C_PLAYING			equ		(S_SIZE * 4 + 2)
 C_OUTSLOT			equ		(S_SIZE * 4 + 3)
@@ -61,13 +60,13 @@ C_CONNECT1			equ		(S_SIZE * 4 + 8)
 C_CONNECT3			equ		(S_SIZE * 4 + 12)
 C_CONNECT2			equ		(S_SIZE * 4 + 16)
 C_CONNECT4			equ		(S_SIZE * 4 + 20)
-; C_keynote			equ		(S_SIZE * 4 + 24)
-; C_keyfunc			equ		(S_SIZE * 4 + 40)
-; C_kcode			equ		(S_SIZE * 4 + 44)
-; C_pan				equ		(S_SIZE * 4 + 48)
-; C_extop			equ		(S_SIZE * 4 + 49)
-; C_stereo			equ		(S_SIZE * 4 + 50)
-; C_padding2		equ		(S_SIZE * 4 + 51)
+; c_keynote			equ		(S_SIZE * 4 + 24)
+; c_keyfunc			equ		(S_SIZE * 4 + 40)
+; c_kcode			equ		(S_SIZE * 4 + 44)
+; c_pan				equ		(S_SIZE * 4 + 48)
+; c_extop			equ		(S_SIZE * 4 + 49)
+; c_stereo			equ		(S_SIZE * 4 + 50)
+; c_padding			equ		(S_SIZE * 4 + 51)
 C_SIZE				equ		(S_SIZE * 4 + 52)
 
 G_PLAYCHANNELS		equ		0
@@ -79,7 +78,7 @@ G_OUTDL				equ		20
 G_OUTDC				equ		24
 G_OUTDR				equ		28
 G_CALCREMAIN		equ		32
-; G_keyreg			equ		36
+G_OPNCH				equ		36
 
 T_ORG				equ		24
 T_CALC1024			equ		(0 - T_ORG)
@@ -92,8 +91,6 @@ T_sintable			equ		(24 - T_ORG)
 T_envtable			equ		(24 - T_ORG + SIN_ENT * 4)
 T_envcurve			equ		(24 - T_ORG + SIN_ENT * 4 + EVC_ENT * 4)
 
-	IMPORT	opnch
-	IMPORT	opngen
 	IMPORT	opncfg
 
 	EXPORT	opngen_getpcm
@@ -201,14 +198,13 @@ opngen_getpcm
 opngen_getpcmvr
 				cmp		r2, #0
 				moveq	pc, lr
-				ldr		r12, dcd_opngen
-				ldr		r3, [r12, #G_PLAYING]
+				ldr		r3, [r0, #G_PLAYING]
 				cmp		r3, #0
 				moveq	pc, lr
 
 				stmdb	sp!, {r4 - r11, lr}
-				ldr		r7, dcd_opnch
-				mov		r10, r12
+				add		r7, r0, #G_OPNCH
+				mov		r10, r0
 				ldr		r11, dcd_opncfg
 				ldr		lr, [r10, #G_CALCREMAIN]
 				ldr		r3, [r10, #G_OUTDL]
@@ -218,12 +214,12 @@ getpcm_lp		rsb		r0, lr, #0
 				mul		r9, r0, r4
 				add		lr, lr, #FMDIV_ENT
 mksmp_lp		mov		r12, #0
+				mov		r6, r7
+				ldr		r5, [r10, #G_PLAYCHANNELS]
 				str		r12, [r10, #G_OUTDL]
 				str		r12, [r10, #G_OUTDC]
 				str		r12, [r10, #G_OUTDR]
-				ldr		r5, [r10, #G_PLAYCHANNELS]
 				sub		r5, r12, r5, lsl #8
-				mov		r6, r7
 slotcalc_lp		ldrb	r0, [r6, #C_PLAYING]
 				ldrb	r12, [r6, #C_OUTSLOT]
 				tst		r0, r12
@@ -317,8 +313,6 @@ slot5calc		add		r6, r6, #C_SIZE
 				strb	r5, [r10, #G_PLAYING]
 				ldmia	sp!, {r4 - r11, pc}
 
-dcd_opngen		dcd		opngen
-dcd_opnch		dcd		opnch
 dcd_opncfg		dcd		opncfg + T_ORG
 
 slot1update		SLTUPD	s1calcenv, (S_SIZE * 0), #&fe

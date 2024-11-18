@@ -19,6 +19,7 @@
 #include	"memory.h"
 #include	"pccore.h"
 #include	"iocore.h"
+#include	"statsave.h"
 #include	"pc9861k.h"
 #include	"mpu98ii.h"
 #include	"bios.h"
@@ -33,6 +34,7 @@
 #include	"keystat.h"
 #include	"vramhdl.h"
 #include	"menubase.h"
+#include	"menumbox.h"
 #include	"sysmenu.h"
 #include	"softkbd.h"
 

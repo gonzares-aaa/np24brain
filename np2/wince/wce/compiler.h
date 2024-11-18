@@ -1,7 +1,15 @@
-#include	<windows.h>
-#include	<stdio.h>
-#include	<stddef.h>
+/**
+ * @file	compiler.h
+ * @brief	include file for standard system include files
+ */
 
+#pragma once
+
+#define _USE_MATH_DEFINES
+
+#include <stddef.h>
+#include <stdio.h>
+#include <windows.h>
 
 #define	BYTESEX_LITTLE
 #if !defined(OSLANG_ANK) && !defined(OSLANG_SJIS) && !defined(OSLANG_EUC) && !defined(OSLANG_UTF8) && !defined(OSLANG_UCS2) && !defined(OSLANG_UCS4)
@@ -9,12 +17,10 @@
 #endif
 #define	OSLINEBREAK_CRLF
 
-
 typedef	signed int			SINT;
-typedef signed char			SINT8;
+typedef	signed char			SINT8;
 typedef	signed short		SINT16;
 typedef	signed int			SINT32;
-
 
 #ifndef	ZeroMemory
 #define	ZeroMemory(a, b)		memset((a),  0 , (b))
@@ -26,14 +32,12 @@ typedef	signed int			SINT32;
 #define	FillMemory(a, b, c)		memset((a), (c), (b))
 #endif
 
-
 #if !defined(SIZE_VGA)
 #define	SIZE_QVGA
 #if !defined(SIZE_VGATEST)
 #define	RGB16			UINT32
 #endif
 #endif
-
 
 // for ARM optimize
 #define	REG8		UINT
@@ -44,6 +48,7 @@ typedef	signed int			SINT32;
 #define	LOW16(a)	((UINT16)(a))
 #define	HIGH16(a)	(((UINT32)(a)) >> 16)
 
+#define INTPTR				INT_PTR
 
 #define	BRESULT				UINT
 #if defined(OSLANG_UCS2)
@@ -69,14 +74,12 @@ typedef	signed int			SINT32;
 #endif
 #endif
 
-
-#include	"common.h"
-#include	"milstr.h"
-#include	"_memory.h"
-#include	"rect.h"
-#include	"lstarray.h"
-#include	"trace.h"
-
+#include "common.h"
+#include "milstr.h"
+#include "_memory.h"
+#include "rect.h"
+#include "lstarray.h"
+#include "trace.h"
 
 #define	GETTICK()			GetTickCount()
 #define	__ASSERT(s)
@@ -90,11 +93,11 @@ typedef	signed int			SINT32;
 
 #if defined(WIN32_PLATFORM_PSPC)
 #define	MENU_TASKMINIMIZE
-#define SUPPORT_SOFTKBD			1
+#define	SUPPORT_SOFTKBD			1
 #endif
 
 #define	VERMOUTH_LIB
-#define SOUND_CRITICAL
+#define	SOUND_CRITICAL
 
 #if defined(OSLANG_SJIS)
 #define	SUPPORT_SJIS
@@ -120,3 +123,9 @@ typedef	signed int			SINT32;
 
 #define	CPUSTRUC_MEMWAIT
 
+#if (_MSC_VER < 1300)
+#if defined(_USE_MATH_DEFINES) && !defined(_MATH_DEFINES_DEFINED)
+#define _MATH_DEFINES_DEFINED
+#define M_PI		3.14159265358979323846
+#endif
+#endif

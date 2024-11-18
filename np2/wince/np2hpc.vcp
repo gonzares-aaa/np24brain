@@ -546,6 +546,7 @@ DEP_CPP_TEXTF=\
 	"..\codecnv\textcnv.h"\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
+	"..\common\arc.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
@@ -681,6 +682,160 @@ DEP_CPP_UTF8U=\
 # PROP Default_Filter ""
 # Begin Source File
 
+SOURCE=..\I286C\CPUMEM.C
+
+!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
+
+DEP_CPP_CPUME=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\font\font.h"\
+	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\MEM\memegc.h"\
+	"..\MEM\memems.h"\
+	"..\MEM\memepp.h"\
+	"..\MEM\memtram.h"\
+	"..\mem\memvga.h"\
+	"..\MEM\memvram.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\vram\vram.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
+
+DEP_CPP_CPUME=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\font\font.h"\
+	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\MEM\memegc.h"\
+	"..\MEM\memems.h"\
+	"..\MEM\memepp.h"\
+	"..\MEM\memtram.h"\
+	"..\mem\memvga.h"\
+	"..\MEM\memvram.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\vram\vram.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
+
+DEP_CPP_CPUME=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\font\font.h"\
+	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\MEM\memegc.h"\
+	"..\MEM\memems.h"\
+	"..\MEM\memepp.h"\
+	"..\MEM\memtram.h"\
+	"..\mem\memvga.h"\
+	"..\MEM\memvram.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\vram\vram.h"\
+	".\wce\compiler.h"\
+	
+
+!ENDIF 
+
+# End Source File
+# Begin Source File
+
 SOURCE=..\I286C\I286C.C
 
 !IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
@@ -692,6 +847,7 @@ DEP_CPP_I286C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\I286C\v30patch.h"\
@@ -724,7 +880,7 @@ DEP_CPP_I286C=\
 	"..\MEM\dmax86.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
+	"..\trap\steptrap.h"\
 	".\wce\compiler.h"\
 	
 
@@ -834,6 +990,7 @@ DEP_CPP_I286C_=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	".\wce\compiler.h"\
@@ -884,6 +1041,7 @@ DEP_CPP_I286C_8=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	".\wce\compiler.h"\
@@ -934,6 +1092,7 @@ DEP_CPP_I286C_E=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	".\wce\compiler.h"\
@@ -984,6 +1143,7 @@ DEP_CPP_I286C_F=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	".\wce\compiler.h"\
@@ -1034,6 +1194,7 @@ DEP_CPP_I286C_FE=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	".\wce\compiler.h"\
@@ -1085,6 +1246,7 @@ DEP_CPP_I286C_M=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\io\artic.h"\
@@ -1115,7 +1277,7 @@ DEP_CPP_I286C_M=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
+	"..\trap\inttrap.h"\
 	".\wce\compiler.h"\
 	
 
@@ -1224,6 +1386,7 @@ DEP_CPP_I286C_R=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\io\artic.h"\
@@ -1254,7 +1417,6 @@ DEP_CPP_I286C_R=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -1361,6 +1523,7 @@ DEP_CPP_I286C_S=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\I286C\i286c_sf.mcr"\
@@ -1394,155 +1557,6 @@ DEP_CPP_I286C_S=\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\I286C\i286c_sf.mcr"\
-	".\oemtext.h"\
-	".\wce\compiler.h"\
-	
-
-!ENDIF 
-
-# End Source File
-# Begin Source File
-
-SOURCE=..\I286C\MEMORY.C
-
-!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
-
-DEP_CPP_MEMOR=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\font\font.h"\
-	"..\i286c\cpucore.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\MEM\memegc.h"\
-	"..\MEM\memems.h"\
-	"..\MEM\memepp.h"\
-	"..\MEM\memtram.h"\
-	"..\mem\memvga.h"\
-	"..\MEM\memvram.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\vram.h"\
-	".\wce\compiler.h"\
-	
-
-!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
-
-DEP_CPP_MEMOR=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\font\font.h"\
-	"..\i286c\cpucore.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\vram.h"\
-	".\wce\compiler.h"\
-	
-
-!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
-
-DEP_CPP_MEMOR=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\font\font.h"\
-	"..\i286c\cpucore.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\MEM\memegc.h"\
-	"..\MEM\memems.h"\
-	"..\MEM\memepp.h"\
-	"..\MEM\memtram.h"\
-	"..\mem\memvga.h"\
-	"..\MEM\memvram.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\vram.h"\
 	".\oemtext.h"\
 	".\wce\compiler.h"\
 	
@@ -1564,6 +1578,7 @@ DEP_CPP_V30PA=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\I286C\i286c.h"\
 	"..\I286C\i286c.mcr"\
 	"..\I286C\v30patch.h"\
@@ -1596,7 +1611,7 @@ DEP_CPP_V30PA=\
 	"..\mem\dmav30.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
+	"..\trap\steptrap.h"\
 	".\wce\compiler.h"\
 	
 
@@ -1712,6 +1727,7 @@ DEP_CPP_DMAV3=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -1741,7 +1757,6 @@ DEP_CPP_DMAV3=\
 	"..\mem\dmav30.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -1847,6 +1862,7 @@ DEP_CPP_DMAX8=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -1876,7 +1892,6 @@ DEP_CPP_DMAX8=\
 	"..\MEM\dmax86.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -1982,6 +1997,7 @@ DEP_CPP_MEMEG=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2011,7 +2027,6 @@ DEP_CPP_MEMEG=\
 	"..\MEM\memegc.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -2120,6 +2135,7 @@ DEP_CPP_MEMEM=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2149,7 +2165,6 @@ DEP_CPP_MEMEM=\
 	"..\MEM\memems.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -2255,6 +2270,7 @@ DEP_CPP_MEMEP=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2284,7 +2300,6 @@ DEP_CPP_MEMEP=\
 	"..\MEM\memepp.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -2391,6 +2406,7 @@ DEP_CPP_MEMTR=\
 	"..\COMMON\rect.h"\
 	"..\font\font.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2420,7 +2436,6 @@ DEP_CPP_MEMTR=\
 	"..\MEM\memtram.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -2531,6 +2546,7 @@ DEP_CPP_MEMVR=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2560,7 +2576,6 @@ DEP_CPP_MEMVR=\
 	"..\MEM\memvram.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -2673,6 +2688,7 @@ DEP_CPP_ARTIC=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2701,7 +2717,6 @@ DEP_CPP_ARTIC=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -2805,6 +2820,7 @@ DEP_CPP_CGROM=\
 	"..\COMMON\rect.h"\
 	"..\font\font.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2833,7 +2849,6 @@ DEP_CPP_CGROM=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -2938,6 +2953,7 @@ DEP_CPP_CPUIO=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -2966,7 +2982,6 @@ DEP_CPP_CPUIO=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -3068,6 +3083,7 @@ DEP_CPP_CRTC_=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3096,7 +3112,6 @@ DEP_CPP_CRTC_=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -3200,6 +3215,7 @@ DEP_CPP_DIPSW=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3230,7 +3246,6 @@ DEP_CPP_DIPSW=\
 	"..\pccore.h"\
 	"..\sound\beep.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
 	
@@ -3341,6 +3356,7 @@ DEP_CPP_DMAC_=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3371,7 +3387,6 @@ DEP_CPP_DMAC_=\
 	"..\pccore.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -3480,6 +3495,7 @@ DEP_CPP_EGC_C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3509,7 +3525,6 @@ DEP_CPP_EGC_C=\
 	"..\MEM\memegc.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -3616,6 +3631,7 @@ DEP_CPP_EMSIO=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3644,7 +3660,6 @@ DEP_CPP_EMSIO=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -3747,6 +3762,7 @@ DEP_CPP_EPSON=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3775,7 +3791,6 @@ DEP_CPP_EPSON=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -3880,6 +3895,7 @@ DEP_CPP_FDC_C=\
 	"..\fdd\d88head.h"\
 	"..\fdd\fddfile.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -3908,7 +3924,6 @@ DEP_CPP_FDC_C=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -4042,7 +4057,6 @@ DEP_CPP_FDD32=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -4143,6 +4157,7 @@ DEP_CPP_GDC_C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4173,7 +4188,6 @@ DEP_CPP_GDC_C=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\timing.h"\
 	"..\vram\palettes.h"\
 	"..\vram\vram.h"\
@@ -4292,6 +4306,7 @@ DEP_CPP_GDC_P=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4323,7 +4338,6 @@ DEP_CPP_GDC_P=\
 	"..\MEM\memegc.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -4434,6 +4448,7 @@ DEP_CPP_GDC_S=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4464,7 +4479,6 @@ DEP_CPP_GDC_S=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -4577,6 +4591,7 @@ DEP_CPP_IOCOR=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4609,14 +4624,16 @@ DEP_CPP_IOCOR=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -4665,7 +4682,6 @@ DEP_CPP_IOCOR=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -4721,7 +4737,6 @@ DEP_CPP_IOCOR=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -4750,6 +4765,7 @@ DEP_CPP_MOUSE=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4779,7 +4795,6 @@ DEP_CPP_MOUSE=\
 	"..\keystat.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\mousemng.h"\
 	".\wce\compiler.h"\
 	
@@ -4887,6 +4902,7 @@ DEP_CPP_NECIO=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -4915,7 +4931,6 @@ DEP_CPP_NECIO=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -5045,7 +5060,6 @@ DEP_CPP_NMIIO=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -5150,6 +5164,7 @@ DEP_CPP_NP2SY=\
 	"..\COMMON\strres.h"\
 	"..\generic\hostdrv.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -5291,6 +5306,7 @@ DEP_CPP_PIC_C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -5319,7 +5335,6 @@ DEP_CPP_PIC_C=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -5423,6 +5438,7 @@ DEP_CPP_PIT_C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -5453,7 +5469,6 @@ DEP_CPP_PIT_C=\
 	"..\pccore.h"\
 	"..\sound\beep.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -5562,6 +5577,7 @@ DEP_CPP_PRINT=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -5590,7 +5606,6 @@ DEP_CPP_PRINT=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\commng.h"\
 	".\wce\compiler.h"\
 	
@@ -5696,6 +5711,7 @@ DEP_CPP_SERIA=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -5725,7 +5741,6 @@ DEP_CPP_SERIA=\
 	"..\keystat.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\commng.h"\
 	".\wce\compiler.h"\
 	
@@ -5862,7 +5877,6 @@ DEP_CPP_SYSPO=\
 	"..\pccore.h"\
 	"..\sound\beep.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -5995,7 +6009,6 @@ DEP_CPP_UPD49=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\timemng.h"\
 	".\wce\compiler.h"\
 	
@@ -6106,6 +6119,8 @@ DEP_CPP_AMD98=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\GENERIC\keydisp.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -6132,19 +6147,22 @@ DEP_CPP_AMD98=\
 	"..\io\serial.h"\
 	"..\io\sysport.h"\
 	"..\io\upd4990.h"\
+	"..\keystat.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -6190,7 +6208,6 @@ DEP_CPP_AMD98=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6243,7 +6260,6 @@ DEP_CPP_AMD98=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6305,15 +6321,17 @@ DEP_CPP_BOARD=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
-	"..\sound\s98.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -6360,7 +6378,6 @@ DEP_CPP_BOARD=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6415,7 +6432,6 @@ DEP_CPP_BOARD=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6474,18 +6490,9 @@ DEP_CPP_BOARD1=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\sound\adpcm.h"\
-	"..\sound\cs4231.h"\
-	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
-	"..\sound\opngen.h"\
-	"..\sound\pcm86.h"\
-	"..\sound\psggen.h"\
-	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
 	"..\sound\tms3631.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -6530,7 +6537,6 @@ DEP_CPP_BOARD1=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6583,7 +6589,6 @@ DEP_CPP_BOARD1=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6644,15 +6649,17 @@ DEP_CPP_BOARD2=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
-	"..\sound\s98.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -6698,7 +6705,6 @@ DEP_CPP_BOARD2=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6752,7 +6758,6 @@ DEP_CPP_BOARD2=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6815,15 +6820,17 @@ DEP_CPP_BOARD8=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
-	"..\sound\s98.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -6870,7 +6877,6 @@ DEP_CPP_BOARD8=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6925,7 +6931,6 @@ DEP_CPP_BOARD8=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -6987,15 +6992,17 @@ DEP_CPP_BOARDS=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
-	"..\sound\s98.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -7041,7 +7048,6 @@ DEP_CPP_BOARDS=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7095,7 +7101,6 @@ DEP_CPP_BOARDS=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7158,15 +7163,17 @@ DEP_CPP_BOARDX=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
-	"..\sound\s98.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -7213,7 +7220,6 @@ DEP_CPP_BOARDX=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7268,7 +7274,6 @@ DEP_CPP_BOARDX=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7331,7 +7336,6 @@ DEP_CPP_CBUSC=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -7445,6 +7449,7 @@ DEP_CPP_CS423=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -7476,14 +7481,16 @@ DEP_CPP_CS423=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -7529,7 +7536,6 @@ DEP_CPP_CS423=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7582,7 +7588,6 @@ DEP_CPP_CS423=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -7640,7 +7645,6 @@ DEP_CPP_MPU98=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\commng.h"\
 	".\wce\compiler.h"\
 	
@@ -7777,7 +7781,6 @@ DEP_CPP_PC986=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\commng.h"\
 	".\wce\compiler.h"\
 	
@@ -7886,6 +7889,7 @@ DEP_CPP_PCM86=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -7917,14 +7921,16 @@ DEP_CPP_PCM86=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -7970,7 +7976,6 @@ DEP_CPP_PCM86=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -8023,7 +8028,6 @@ DEP_CPP_PCM86=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -8068,6 +8072,7 @@ DEP_CPP_BIOS_=\
 	"..\fdd\fdd_mtr.h"\
 	"..\fdd\fddfile.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8097,7 +8102,6 @@ DEP_CPP_BIOS_=\
 	"..\lio\lio.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
@@ -8234,6 +8238,7 @@ DEP_CPP_BIOS0=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8262,7 +8267,6 @@ DEP_CPP_BIOS0=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -8372,6 +8376,7 @@ DEP_CPP_BIOS0C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8400,7 +8405,6 @@ DEP_CPP_BIOS0C=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -8511,6 +8515,7 @@ DEP_CPP_BIOS1=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8539,7 +8544,6 @@ DEP_CPP_BIOS1=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -8647,6 +8651,7 @@ DEP_CPP_BIOS13=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8675,7 +8680,6 @@ DEP_CPP_BIOS13=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -8784,6 +8788,7 @@ DEP_CPP_BIOS18=\
 	"..\COMMON\rect.h"\
 	"..\font\font.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8813,7 +8818,6 @@ DEP_CPP_BIOS18=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -8927,6 +8931,7 @@ DEP_CPP_BIOS19=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -8955,7 +8960,6 @@ DEP_CPP_BIOS19=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -9065,6 +9069,7 @@ DEP_CPP_BIOS1A=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9093,7 +9098,6 @@ DEP_CPP_BIOS1A=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -9205,9 +9209,8 @@ DEP_CPP_BIOS1B=\
 	"..\fdd\fdd_mtr.h"\
 	"..\fdd\fddfile.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9236,7 +9239,6 @@ DEP_CPP_BIOS1B=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -9359,6 +9361,7 @@ DEP_CPP_BIOS1C=\
 	"..\COMMON\parts.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9387,7 +9390,6 @@ DEP_CPP_BIOS1C=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\timemng.h"\
 	".\wce\compiler.h"\
 	
@@ -9503,6 +9505,7 @@ DEP_CPP_BIOS1F=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9531,7 +9534,6 @@ DEP_CPP_BIOS1F=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -9632,7 +9634,6 @@ SOURCE=..\BIOS\SXSIBIOS.C
 !IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
 
 DEP_CPP_SXSIB=\
-	"..\bios\bios.h"\
 	"..\BIOS\biosmem.h"\
 	"..\BIOS\sxsibios.h"\
 	"..\cbus\scsicmd.h"\
@@ -9642,12 +9643,10 @@ DEP_CPP_SXSIB=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\timing.h"\
 	".\wce\compiler.h"\
 	
@@ -9715,6 +9714,7 @@ DEP_CPP_GCIRC=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\lio\lio.h"\
 	".\wce\compiler.h"\
 	
@@ -9762,6 +9762,7 @@ DEP_CPP_GLINE=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9792,7 +9793,6 @@ DEP_CPP_GLINE=\
 	"..\lio\lio.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -9899,6 +9899,7 @@ DEP_CPP_GPSET=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\lio\lio.h"\
 	".\wce\compiler.h"\
 	
@@ -9947,6 +9948,7 @@ DEP_CPP_GPUT1=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -9976,7 +9978,6 @@ DEP_CPP_GPUT1=\
 	"..\lio\lio.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -10088,6 +10089,7 @@ DEP_CPP_GSCRE=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -10117,7 +10119,6 @@ DEP_CPP_GSCRE=\
 	"..\lio\lio.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -10231,6 +10232,7 @@ DEP_CPP_LIO_C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -10262,7 +10264,6 @@ DEP_CPP_LIO_C=\
 	"..\LIO\lio.res"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -10408,7 +10409,6 @@ DEP_CPP_DISPS=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\dispsync.h"\
 	"..\vram\scrndraw.h"\
 	".\scrnmng.h"\
@@ -10518,6 +10518,7 @@ DEP_CPP_MAKEG=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -10546,7 +10547,6 @@ DEP_CPP_MAKEG=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\dispsync.h"\
 	"..\vram\makegrph.h"\
 	"..\VRAM\makegrph.mcr"\
@@ -10665,6 +10665,7 @@ DEP_CPP_MAKET=\
 	"..\COMMON\rect.h"\
 	"..\font\font.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -10693,7 +10694,6 @@ DEP_CPP_MAKET=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\dispsync.h"\
 	"..\vram\maketext.h"\
 	"..\vram\scrndraw.h"\
@@ -10811,6 +10811,7 @@ DEP_CPP_MAKETG=\
 	"..\COMMON\rect.h"\
 	"..\font\font.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -10839,7 +10840,6 @@ DEP_CPP_MAKETG=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\dispsync.h"\
 	"..\vram\makegrph.h"\
 	"..\VRAM\makegrph.mcr"\
@@ -10995,7 +10995,6 @@ DEP_CPP_PALET=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\palettes.h"\
 	"..\vram\scrndraw.h"\
 	".\scrnmng.h"\
@@ -11086,149 +11085,6 @@ DEP_CPP_PALET=\
 	"..\vram\scrndraw.h"\
 	".\oemtext.h"\
 	".\scrnmng.h"\
-	".\wce\compiler.h"\
-	
-
-!ENDIF 
-
-# End Source File
-# Begin Source File
-
-SOURCE=..\VRAM\SCRNBMP.C
-
-!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
-
-DEP_CPP_SCRNB=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\bmpdata.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\dispsync.h"\
-	"..\vram\palettes.h"\
-	"..\VRAM\scrnbmp.h"\
-	"..\vram\scrndraw.h"\
-	".\wce\compiler.h"\
-	
-
-!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
-
-DEP_CPP_SCRNB=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\bmpdata.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\dispsync.h"\
-	"..\vram\palettes.h"\
-	"..\VRAM\scrnbmp.h"\
-	"..\vram\scrndraw.h"\
-	".\wce\compiler.h"\
-	
-
-!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
-
-DEP_CPP_SCRNB=\
-	"..\common.h"\
-	"..\COMMON\_memory.h"\
-	"..\COMMON\bmpdata.h"\
-	"..\COMMON\lstarray.h"\
-	"..\COMMON\milstr.h"\
-	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\statsave.h"\
-	"..\vram\dispsync.h"\
-	"..\vram\palettes.h"\
-	"..\VRAM\scrnbmp.h"\
-	"..\vram\scrndraw.h"\
-	".\oemtext.h"\
 	".\wce\compiler.h"\
 	
 
@@ -11275,7 +11131,6 @@ DEP_CPP_SCRND=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\dispsync.h"\
 	"..\vram\palettes.h"\
 	"..\vram\scrndraw.h"\
@@ -11503,6 +11358,7 @@ DEP_CPP_VRAM_=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\vram\vram.h"\
 	".\wce\compiler.h"\
 	
@@ -11553,6 +11409,7 @@ SOURCE=..\SOUND\VERMOUTH\MIDIMOD.C
 DEP_CPP_MIDIM=\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
+	"..\common\arc.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
@@ -11618,6 +11475,7 @@ SOURCE=..\SOUND\VERMOUTH\MIDINST.C
 DEP_CPP_MIDIN=\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
+	"..\common\arc.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
@@ -12089,6 +11947,7 @@ DEP_CPP_BEEPC=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -12121,14 +11980,16 @@ DEP_CPP_BEEPC=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
@@ -12175,7 +12036,6 @@ DEP_CPP_BEEPC=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12228,7 +12088,6 @@ DEP_CPP_BEEPC=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12304,7 +12163,6 @@ DEP_CPP_CS4231=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\i286c\cpucore.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -12336,14 +12194,16 @@ DEP_CPP_CS4231=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -12388,7 +12248,6 @@ DEP_CPP_CS4231=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12440,7 +12299,6 @@ DEP_CPP_CS4231=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12468,47 +12326,11 @@ DEP_CPP_CS4231G=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\i286c\cpucore.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
 	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
-	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
-	"..\sound\opngen.h"\
-	"..\sound\pcm86.h"\
-	"..\sound\psggen.h"\
-	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -12552,7 +12374,6 @@ DEP_CPP_CS4231G=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12604,7 +12425,6 @@ DEP_CPP_CS4231G=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12632,6 +12452,8 @@ DEP_CPP_FMBOA=\
 	"..\CBUS\board14.h"\
 	"..\CBUS\board26k.h"\
 	"..\CBUS\board86.h"\
+	"..\cbus\boardpx.h"\
+	"..\cbus\boardso.h"\
 	"..\CBUS\boardspb.h"\
 	"..\CBUS\boardx2.h"\
 	"..\cbus\cbuscore.h"\
@@ -12677,14 +12499,17 @@ DEP_CPP_FMBOA=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
 	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\joymng.h"\
 	".\soundmng.h"\
@@ -12744,7 +12569,6 @@ DEP_CPP_FMBOA=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12811,7 +12635,6 @@ DEP_CPP_FMBOA=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -12831,17 +12654,18 @@ DEP_CPP_FMBOA=\
 # End Source File
 # Begin Source File
 
-SOURCE=..\SOUND\FMTIMER.C
+SOURCE=..\SOUND\OPNA.C
 
 !IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
 
-DEP_CPP_FMTIM=\
+DEP_CPP_OPNA_=\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\i286c\cpucore.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\GENERIC\keydisp.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -12873,27 +12697,31 @@ DEP_CPP_FMTIM=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
+	"..\sound\s98.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
 !ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
 
-DEP_CPP_FMTIM=\
+DEP_CPP_OPNA_=\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\i286c\cpucore.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\GENERIC\keydisp.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -12925,27 +12753,31 @@ DEP_CPP_FMTIM=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
+	"..\sound\s98.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
 !ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
 
-DEP_CPP_FMTIM=\
+DEP_CPP_OPNA_=\
 	"..\common.h"\
 	"..\COMMON\_memory.h"\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\i286c\cpucore.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\GENERIC\keydisp.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -12977,16 +12809,18 @@ DEP_CPP_FMTIM=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
+	"..\sound\s98.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
-	".\oemtext.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13005,48 +12839,11 @@ DEP_CPP_OPNGE=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\GENERIC\cmndraw.h"\
-	"..\GENERIC\keydisp.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\sound\adpcm.h"\
-	"..\sound\cs4231.h"\
-	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
-	"..\sound\pcm86.h"\
-	"..\sound\psggen.h"\
-	"..\sound\rhythm.h"\
+	"..\SOUND\opngencfg.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13091,7 +12888,6 @@ DEP_CPP_OPNGE=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13144,7 +12940,6 @@ DEP_CPP_OPNGE=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13172,46 +12967,9 @@ DEP_CPP_OPNGEN=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
-	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\sound\adpcm.h"\
-	"..\sound\cs4231.h"\
-	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
-	"..\sound\pcm86.h"\
-	"..\sound\psggen.h"\
-	"..\sound\rhythm.h"\
+	"..\SOUND\opngencfg.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13254,7 +13012,6 @@ DEP_CPP_OPNGEN=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13305,7 +13062,6 @@ DEP_CPP_OPNGEN=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13315,6 +13071,172 @@ DEP_CPP_OPNGEN=\
 	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\oemtext.h"\
+	".\wce\compiler.h"\
+	
+
+!ENDIF 
+
+# End Source File
+# Begin Source File
+
+SOURCE=..\SOUND\OPNTIMER.C
+
+!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
+
+DEP_CPP_OPNTI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\sound\adpcm.h"\
+	"..\sound\cs4231.h"\
+	"..\sound\fmboard.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
+	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
+	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\psggen.h"\
+	"..\sound\rhythm.h"\
+	"..\sound\sound.h"\
+	"..\statsave.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
+
+DEP_CPP_OPNTI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\sound\adpcm.h"\
+	"..\sound\cs4231.h"\
+	"..\sound\fmboard.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
+	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
+	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\psggen.h"\
+	"..\sound\rhythm.h"\
+	"..\sound\sound.h"\
+	"..\statsave.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
+
+DEP_CPP_OPNTI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\io\artic.h"\
+	"..\io\cgrom.h"\
+	"..\io\cpuio.h"\
+	"..\io\crtc.h"\
+	"..\io\dipsw.h"\
+	"..\io\dmac.h"\
+	"..\io\egc.h"\
+	"..\io\emsio.h"\
+	"..\io\epsonio.h"\
+	"..\io\fdc.h"\
+	"..\io\fdd320.h"\
+	"..\io\gdc.h"\
+	"..\io\gdc_cmd.h"\
+	"..\io\iocore.h"\
+	"..\io\lsidef.h"\
+	"..\io\mouseif.h"\
+	"..\io\necio.h"\
+	"..\io\nmiio.h"\
+	"..\io\np2sysp.h"\
+	"..\io\pcidev.h"\
+	"..\io\pic.h"\
+	"..\io\pit.h"\
+	"..\io\printif.h"\
+	"..\io\serial.h"\
+	"..\io\sysport.h"\
+	"..\io\upd4990.h"\
+	"..\nevent.h"\
+	"..\pccore.h"\
+	"..\sound\adpcm.h"\
+	"..\sound\cs4231.h"\
+	"..\sound\fmboard.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
+	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
+	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\psggen.h"\
+	"..\sound\rhythm.h"\
+	"..\sound\sound.h"\
+	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13334,6 +13256,7 @@ DEP_CPP_PCM86C=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -13365,14 +13288,16 @@ DEP_CPP_PCM86C=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
@@ -13417,7 +13342,6 @@ DEP_CPP_PCM86C=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13469,7 +13393,6 @@ DEP_CPP_PCM86C=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13497,46 +13420,9 @@ DEP_CPP_PCM86G=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
-	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
 	"..\nevent.h"\
-	"..\pccore.h"\
-	"..\sound\adpcm.h"\
-	"..\sound\cs4231.h"\
-	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
-	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
-	"..\sound\psggen.h"\
-	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13579,7 +13465,6 @@ DEP_CPP_PCM86G=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13630,7 +13515,6 @@ DEP_CPP_PCM86G=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13640,6 +13524,58 @@ DEP_CPP_PCM86G=\
 	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\oemtext.h"\
+	".\wce\compiler.h"\
+	
+
+!ENDIF 
+
+# End Source File
+# Begin Source File
+
+SOURCE=..\SOUND\PCMMIX.C
+
+!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
+
+DEP_CPP_PCMMI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\SOUND\GETSND\getsnd.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\sound.h"\
+	".\dosio.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
+
+DEP_CPP_PCMMI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\SOUND\GETSND\getsnd.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\sound.h"\
+	".\dosio.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
+
+DEP_CPP_PCMMI=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\SOUND\GETSND\getsnd.h"\
+	"..\sound\pcmmix.h"\
+	"..\sound\sound.h"\
+	".\dosio.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13658,8 +13594,6 @@ DEP_CPP_PSGGE=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\GENERIC\cmndraw.h"\
-	"..\GENERIC\keydisp.h"\
 	"..\sound\psggen.h"\
 	"..\sound\sound.h"\
 	".\wce\compiler.h"\
@@ -13763,9 +13697,9 @@ DEP_CPP_RHYTH=\
 	"..\COMMON\rect.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -13817,46 +13751,23 @@ DEP_CPP_S98_C=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\io\artic.h"\
-	"..\io\cgrom.h"\
-	"..\io\cpuio.h"\
-	"..\io\crtc.h"\
-	"..\io\dipsw.h"\
 	"..\io\dmac.h"\
-	"..\io\egc.h"\
-	"..\io\emsio.h"\
-	"..\io\epsonio.h"\
-	"..\io\fdc.h"\
-	"..\io\fdd320.h"\
-	"..\io\gdc.h"\
-	"..\io\gdc_cmd.h"\
-	"..\io\iocore.h"\
-	"..\io\lsidef.h"\
-	"..\io\mouseif.h"\
-	"..\io\necio.h"\
-	"..\io\nmiio.h"\
-	"..\io\np2sysp.h"\
-	"..\io\pcidev.h"\
-	"..\io\pic.h"\
-	"..\io\pit.h"\
-	"..\io\printif.h"\
-	"..\io\serial.h"\
-	"..\io\sysport.h"\
-	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\s98.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
@@ -13901,7 +13812,6 @@ DEP_CPP_S98_C=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13954,7 +13864,6 @@ DEP_CPP_S98_C=\
 	"..\sound\adpcm.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -13985,7 +13894,6 @@ DEP_CPP_SNDCS=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\SOUND\sndcsec.h"\
-	"..\sound\sound.h"\
 	".\wce\compiler.h"\
 	
 
@@ -14033,6 +13941,7 @@ DEP_CPP_SOUND=\
 	"..\COMMON\rect.h"\
 	"..\common\wavefile.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -14062,11 +13971,8 @@ DEP_CPP_SOUND=\
 	"..\nevent.h"\
 	"..\pccore.h"\
 	"..\sound\beep.h"\
-	"..\SOUND\GETSND\getsnd.h"\
 	"..\SOUND\sndcsec.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
-	".\dosio.h"\
 	".\soundmng.h"\
 	".\wce\compiler.h"\
 	
@@ -14184,10 +14090,10 @@ DEP_CPP_SOUNDR=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
 	"..\sound\soundrom.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -14344,8 +14250,6 @@ DEP_CPP_DISKD=\
 	"..\fdd\diskdrv.h"\
 	"..\fdd\fddfile.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -14374,7 +14278,6 @@ DEP_CPP_DISKD=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
@@ -14517,7 +14420,6 @@ DEP_CPP_FDD_D=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -14630,8 +14532,8 @@ DEP_CPP_FDD_M=\
 	"..\FDD\fdd_mtr.res"\
 	"..\nevent.h"\
 	"..\pccore.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\soundmng.h"\
 	".\wce\compiler.h"\
 	
@@ -14719,7 +14621,6 @@ DEP_CPP_FDD_X=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -14861,7 +14762,6 @@ DEP_CPP_FDDFI=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
@@ -14983,7 +14883,6 @@ DEP_CPP_NEWDI=\
 	"..\FDD\hddboot.res"\
 	"..\FDD\newdisk.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
 	"..\fdd\sxsihdd.h"\
 	".\dosio.h"\
 	".\oemtext.h"\
@@ -15046,6 +14945,7 @@ DEP_CPP_SXSI_=\
 	"..\fdd\sxsicd.h"\
 	"..\fdd\sxsihdd.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -15074,7 +14974,6 @@ DEP_CPP_SXSI_=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
@@ -15138,11 +15037,10 @@ DEP_CPP_SXSIC=\
 	"..\COMMON\textfile.h"\
 	"..\fdd\sxsi.h"\
 	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
@@ -15207,12 +15105,11 @@ DEP_CPP_SXSIH=\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
 	"..\fdd\sxsihdd.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
@@ -15284,6 +15181,7 @@ DEP_CPP_FONT_=\
 	"..\FONT\fontdata.h"\
 	"..\FONT\fontmake.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15342,6 +15240,7 @@ DEP_CPP_FONTD=\
 	"..\FONT\fontdata.h"\
 	"..\FONT\fontdata.res"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\wce\compiler.h"\
 	
 
@@ -15394,6 +15293,7 @@ DEP_CPP_FONTF=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15511,6 +15411,7 @@ DEP_CPP_FONTP=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15565,6 +15466,7 @@ DEP_CPP_FONTPC=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15620,6 +15522,7 @@ DEP_CPP_FONTV=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15674,6 +15577,7 @@ DEP_CPP_FONTX=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15729,6 +15633,7 @@ DEP_CPP_FONTX6=\
 	"..\font\font.h"\
 	"..\FONT\fontdata.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -15785,6 +15690,7 @@ DEP_CPP_CMJAS=\
 	"..\COMMON\rect.h"\
 	"..\GENERIC\cmjasts.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\sound\sound.h"\
 	".\commng.h"\
 	".\wce\compiler.h"\
@@ -15837,10 +15743,10 @@ DEP_CPP_CMNDR=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\font\font.h"\
 	"..\GENERIC\cmndraw.h"\
 	"..\GENERIC\minifont.res"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	".\scrnmng.h"\
 	".\wce\compiler.h"\
 	
@@ -15942,6 +15848,70 @@ DEP_CPP_CMVER=\
 !ENDIF 
 
 # End Source File
+# Begin Source File
+
+SOURCE=..\GENERIC\SOFTKBD.C
+
+!IF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) Release"
+
+DEP_CPP_SOFTK=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\bmpdata.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\generic\softkbd.h"\
+	"..\generic\softkbd.res"\
+	"..\generic\softkbd1.res"\
+	"..\generic\softkbd2.res"\
+	"..\generic\softkbd3.res"\
+	"..\keystat.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE ARM) VGA"
+
+DEP_CPP_SOFTK=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\bmpdata.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\generic\softkbd.h"\
+	"..\generic\softkbd.res"\
+	"..\generic\softkbd1.res"\
+	"..\generic\softkbd2.res"\
+	"..\generic\softkbd3.res"\
+	"..\keystat.h"\
+	".\wce\compiler.h"\
+	
+
+!ELSEIF  "$(CFG)" == "np2hpc - Win32 (WCE MIPS) Release"
+
+DEP_CPP_SOFTK=\
+	"..\common.h"\
+	"..\COMMON\_memory.h"\
+	"..\COMMON\bmpdata.h"\
+	"..\COMMON\lstarray.h"\
+	"..\COMMON\milstr.h"\
+	"..\COMMON\rect.h"\
+	"..\GENERIC\cmndraw.h"\
+	"..\generic\softkbd.h"\
+	"..\generic\softkbd.res"\
+	"..\generic\softkbd1.res"\
+	"..\generic\softkbd2.res"\
+	"..\generic\softkbd3.res"\
+	"..\keystat.h"\
+	".\wce\compiler.h"\
+	
+
+!ENDIF 
+
+# End Source File
 # End Group
 # Begin Group "embed"
 
@@ -15962,19 +15932,16 @@ DEP_CPP_DLGAB=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
-	"..\EMBED\MENU\menustr.h"\
+	"..\embed\menu\dlgabout.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\nevent.h"\
 	"..\np2ver.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\sysmenu.res"\
 	".\wce\compiler.h"\
 	
@@ -16048,20 +16015,15 @@ DEP_CPP_DLGCF=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
-	"..\EMBED\MENU\menustr.h"\
+	"..\embed\menu\dlgcfg.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\np2.h"\
-	".\sysmenu.res"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
 	
@@ -16137,13 +16099,10 @@ DEP_CPP_DLGSC=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
-	"..\EMBED\MENU\menustr.h"\
+	"..\embed\menu\dlgscr.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\io\artic.h"\
@@ -16174,11 +16133,9 @@ DEP_CPP_DLGSC=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\vram\palettes.h"\
 	"..\vram\scrndraw.h"\
 	".\scrnmng.h"\
-	".\sysmenu.res"\
 	".\sysmng.h"\
 	".\wce\compiler.h"\
 	
@@ -16311,13 +16268,10 @@ DEP_CPP_FILES=\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
 	"..\EMBED\MENU\filesel.h"\
-	"..\EMBED\MENU\menustr.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\fdd\d88head.h"\
@@ -16325,7 +16279,6 @@ DEP_CPP_FILES=\
 	"..\fdd\fddfile.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\soundmng.h"\
 	".\wce\compiler.h"\
@@ -16408,12 +16361,6 @@ DEP_CPP_MENUS=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\EMBED\MENU\menustr.h"\
-	"..\embed\menubase\menubase.h"\
-	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	".\wce\compiler.h"\
@@ -16483,8 +16430,6 @@ DEP_CPP_MENUB=\
 	"..\EMBED\MENUBASE\menudeco.inc"\
 	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
 	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
@@ -16564,9 +16509,7 @@ DEP_CPP_MENUD=\
 	"..\EMBED\MENUBASE\menudeco.inc"\
 	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\EMBED\vrammix.h"\
@@ -16636,12 +16579,7 @@ DEP_CPP_MENUI=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\embed\menubase\menubase.h"\
-	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	".\wce\compiler.h"\
@@ -16704,10 +16642,8 @@ DEP_CPP_MENUM=\
 	"..\embed\menubase\menubase.h"\
 	"..\EMBED\MENUBASE\menudeco.inc"\
 	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
 	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	".\fontmng.h"\
@@ -16772,12 +16708,7 @@ DEP_CPP_MENUR=\
 	"..\COMMON\lstarray.h"\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
-	"..\embed\menubase\menubase.h"\
-	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	".\wce\compiler.h"\
@@ -16839,9 +16770,6 @@ DEP_CPP_MENUSY=\
 	"..\COMMON\rect.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\EMBED\MENUBASE\menudeco.inc"\
-	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
 	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
@@ -16916,11 +16844,8 @@ DEP_CPP_MENUV=\
 	"..\COMMON\rect.h"\
 	"..\embed\menubase\menubase.h"\
 	"..\EMBED\MENUBASE\menudeco.inc"\
-	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
 	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\EMBED\vrammix.h"\
@@ -17281,7 +17206,6 @@ DEP_CPP_INI_C=\
 	"..\COMMON\textfile.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\ini.h"\
 	".\np2.h"\
@@ -17484,12 +17408,7 @@ DEP_CPP_NP2_C=\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
 	"..\embed\menubase\menubase.h"\
-	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
 	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
-	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\fdd\d88head.h"\
 	"..\fdd\diskdrv.h"\
@@ -17497,6 +17416,7 @@ DEP_CPP_NP2_C=\
 	"..\font\font.h"\
 	"..\GENERIC\cmndraw.h"\
 	"..\generic\softkbd.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -17777,12 +17697,6 @@ DEP_CPP_SCRNM=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\embed\menubase\menubase.h"\
-	"..\embed\menubase\menudlg.h"\
-	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
-	"..\embed\menubase\menusys.h"\
-	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
 	"..\GENERIC\cmndraw.h"\
 	"..\generic\softkbd.h"\
@@ -17931,8 +17845,6 @@ DEP_CPP_SYSME=\
 	"..\embed\menubase\menubase.h"\
 	"..\embed\menubase\menudlg.h"\
 	"..\embed\menubase\menuicon.h"\
-	"..\embed\menubase\menumbox.h"\
-	"..\embed\menubase\menures.h"\
 	"..\embed\menubase\menusys.h"\
 	"..\embed\menubase\menuvram.h"\
 	"..\embed\vramhdl.h"\
@@ -17968,7 +17880,6 @@ DEP_CPP_SYSME=\
 	"..\pccore.h"\
 	"..\sound\beep.h"\
 	"..\sound\sound.h"\
-	"..\statsave.h"\
 	".\fontmng.h"\
 	".\np2.h"\
 	".\scrnmng.h"\
@@ -18325,7 +18236,6 @@ DEP_CPP_CALEN=\
 	"..\COMMON\rect.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\timemng.h"\
 	".\wce\compiler.h"\
 	
@@ -18384,6 +18294,7 @@ DEP_CPP_DEBUG=\
 	"..\COMMON\textfile.h"\
 	"..\debugsub.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -18412,7 +18323,6 @@ DEP_CPP_DEBUG=\
 	"..\io\upd4990.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\dosio.h"\
 	".\wce\compiler.h"\
 	
@@ -18554,8 +18464,6 @@ DEP_CPP_KEYST=\
 	"..\keystat.tbl"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
-	".\dosio.h"\
 	".\wce\compiler.h"\
 	
 
@@ -18668,9 +18576,9 @@ DEP_CPP_NEVEN=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	".\wce\compiler.h"\
 	
 
@@ -18728,17 +18636,15 @@ DEP_CPP_PCCOR=\
 	"..\COMMON\milstr.h"\
 	"..\COMMON\rect.h"\
 	"..\COMMON\strres.h"\
-	"..\debugsub.h"\
 	"..\fdd\d88head.h"\
 	"..\fdd\diskdrv.h"\
 	"..\fdd\fdd_mtr.h"\
 	"..\fdd\fddfile.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\font\font.h"\
 	"..\generic\hostdrv.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -18774,14 +18680,18 @@ DEP_CPP_PCCOR=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
 	"..\sound\s98.h"\
+	"..\SOUND\sndcsec.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
 	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	"..\timing.h"\
@@ -18860,7 +18770,6 @@ DEP_CPP_PCCOR=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -18946,7 +18855,6 @@ DEP_CPP_PCCOR=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -19003,13 +18911,10 @@ DEP_CPP_STATS=\
 	"..\fdd\fdd_mtr.h"\
 	"..\fdd\fddfile.h"\
 	"..\fdd\sxsi.h"\
-	"..\fdd\sxsicd.h"\
-	"..\fdd\sxsihdd.h"\
 	"..\font\font.h"\
-	"..\GENERIC\cmndraw.h"\
 	"..\generic\hostdrv.h"\
-	"..\GENERIC\keydisp.h"\
 	"..\i286c\cpucore.h"\
+	"..\i286c\cpumem.h"\
 	"..\io\artic.h"\
 	"..\io\cgrom.h"\
 	"..\io\cpuio.h"\
@@ -19044,14 +18949,17 @@ DEP_CPP_STATS=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
+	"..\sound\opl3.h"\
+	"..\sound\oplgen.h"\
+	"..\sound\opna.h"\
 	"..\sound\opngen.h"\
+	"..\sound\opntimer.h"\
 	"..\sound\pcm86.h"\
+	"..\sound\pcmmix.h"\
 	"..\sound\psggen.h"\
 	"..\sound\rhythm.h"\
+	"..\SOUND\sndcsec.h"\
 	"..\sound\sound.h"\
-	"..\sound\soundrom.h"\
-	"..\sound\tms3631.h"\
 	"..\statsave.h"\
 	"..\statsave.tbl"\
 	"..\vram\maketext.h"\
@@ -19127,7 +19035,6 @@ DEP_CPP_STATS=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -19210,7 +19117,6 @@ DEP_CPP_STATS=\
 	"..\sound\beep.h"\
 	"..\sound\cs4231.h"\
 	"..\sound\fmboard.h"\
-	"..\sound\fmtimer.h"\
 	"..\sound\opngen.h"\
 	"..\sound\pcm86.h"\
 	"..\sound\psggen.h"\
@@ -19251,7 +19157,6 @@ DEP_CPP_TIMIN=\
 	"..\fdd\fdd_mtr.h"\
 	"..\nevent.h"\
 	"..\pccore.h"\
-	"..\statsave.h"\
 	"..\timing.h"\
 	".\wce\compiler.h"\
 	
