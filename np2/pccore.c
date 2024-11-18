@@ -48,7 +48,6 @@
 #include	"calendar.h"
 #include	"timing.h"
 #include	"keystat.h"
-#include	"debugsub.h"
 
 
 const OEMCHAR np2version[] = OEMTEXT(NP2VER_CORE);

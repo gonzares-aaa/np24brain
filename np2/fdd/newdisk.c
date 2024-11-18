@@ -6,6 +6,7 @@
 #include	"newdisk.h"
 #include	"fddfile.h"
 #include	"sxsi.h"
+#include	"sxsihdd.h"
 #include	"hddboot.res"
 
 
@@ -163,9 +164,9 @@ const SASIHDD	*sasi;
 	STOREINTELDWORD(hdi.headersize, 4096);
 	STOREINTELDWORD(hdi.hddsize, size);
 	STOREINTELDWORD(hdi.sectorsize, 256);
-	STOREINTELDWORD(hdi.sectors, sasi->sectors);
-	STOREINTELDWORD(hdi.surfaces, sasi->surfaces);
-	STOREINTELDWORD(hdi.cylinders, sasi->cylinders);
+	STOREINTELDWORD(hdi.sectors, (UINT32)sasi->sectors);
+	STOREINTELDWORD(hdi.surfaces, (UINT32)sasi->surfaces);
+	STOREINTELDWORD(hdi.cylinders, (UINT32)sasi->cylinders);
 	r = (file_write(fh, &hdi, sizeof(hdi)) == sizeof(hdi)) ? SUCCESS : FAILURE;
 	r |= writezero(fh, 4096 - sizeof(hdi));
 	r |= writehddipl(fh, 256, size);

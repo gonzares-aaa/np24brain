@@ -9,8 +9,13 @@ static const char str_exit[] = "Exit";
 static const char str_fdd1[] = "FDD1";
 static const char str_fdd2[] = "FDD2";
 static const char str_harddisk[] = "HDD";
-static const char str_sasi1[] = "SASI1";
-static const char str_sasi2[] = "SASI2";
+#if defined(SUPPORT_IDEIO)
+static const char str_sasi1[] = "IDE #0";
+static const char str_sasi2[] = "IDE #1";
+#else	// defined(SUPPORT_IDEIO)
+static const char str_sasi1[] = "SASI #0";
+static const char str_sasi2[] = "SASI #1";
+#endif	// defined(SUPPORT_IDEIO)
 static const char str_open[] = "Open...";
 static const char str_eject[] = "Eject";
 static const char str_remove[] = "Remove";

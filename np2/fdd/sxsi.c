@@ -6,6 +6,8 @@
 #include	"pccore.h"
 #include	"iocore.h"
 #include	"sxsi.h"
+#include	"sxsihdd.h"
+#include	"sxsicd.h"
 #if defined(SUPPORT_IDEIO)
 #include	"ideio.h"
 #endif

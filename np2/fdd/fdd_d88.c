@@ -545,7 +545,7 @@ static void endoftrack(UINT fmtsize, UINT8 sectors) {
 	ptr = 0;
 	for (i=0; i<(int)sectors; i++) {
 		d88sec = (D88SEC)(d88trk.buf + ptr);
-		STOREINTELWORD(d88sec->sectors, sectors);
+		STOREINTELWORD(d88sec->sectors, (UINT16)sectors);
 		ptr += LOADINTELWORD(d88sec->size);
 		ptr += sizeof(_D88SEC);
 	}

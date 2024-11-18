@@ -32,9 +32,6 @@ struct _sxsidev;
 typedef struct _sxsidev		_SXSIDEV;
 typedef struct _sxsidev		*SXSIDEV;
 
-#include	"sxsihdd.h"
-#include	"sxsicd.h"
-
 struct _sxsidev {
 	UINT8	drv;
 	UINT8	devtype;
