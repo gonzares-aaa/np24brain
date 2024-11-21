@@ -1,5 +1,14 @@
 #pragma once
 
+#if (_MSC_VER >= 1900 /* Visual Studio 2015 */)
+
+// SDKDDKVer.h をインクルードすると、利用できる最も高いレベルの Windows プラットフォームが定義されます。
+// 以前の Windows プラットフォーム用にアプリケーションをビルドする場合は、WinSDKVer.h をインクルードし、
+// サポートしたいプラットフォームに _WIN32_WINNT マクロを設定してから SDKDDKVer.h をインクルードします。
+#include <SDKDDKVer.h>
+
+#else	// (_MSC_VER >= 1900 /* Visual Studio 2015 */)
+
 // The following macros define the minimum required platform.  The minimum required platform
 // is the earliest version of Windows, Internet Explorer etc. that has the necessary features to run 
 // your application.  The macros work by enabling all features available on platform versions up to and 
@@ -23,3 +32,5 @@
 #ifndef _WIN32_IE             // Specifies that the minimum required platform is Internet Explorer 2.0.
 #define _WIN32_IE 0x0200      // Change this to the appropriate value to target other versions of IE.
 #endif
+
+#endif	// (_MSC_VER >= 1900 /* Visual Studio 2015 */)
