@@ -170,7 +170,9 @@ typedef	signed __int64		SINT64;
 #define SOUND_CRITICAL
 #define	SOUNDRESERVE	20
 #define SUPPORT_VSTi
+#if (_MSC_VER >= 1300)
 #define SUPPORT_ASIO
+#endif	/* (_MSC_VER >= 1300) */
 #if (_MSC_VER >= 1500)
 #define SUPPORT_WASAPI
 #endif	/* (_MSC_VER >= 1500) */
