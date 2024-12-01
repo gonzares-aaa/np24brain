@@ -8,7 +8,9 @@
 #if !defined(DISABLE_SOUND)
 
 #include "cs4231.h"
+#if defined(SUPPORT_OPL3)
 #include "opl3.h"
+#endif	// defined(SUPPORT_OPL3)
 #include "opna.h"
 #include "opntimer.h"
 #include "pcm86.h"
@@ -25,7 +27,9 @@ extern "C"
 #endif
 
 extern	SOUNDID		g_nSoundID;
+#if defined(SUPPORT_OPL3)
 extern	OPL3		g_opl3;
+#endif	// defined(SUPPORT_OPL3)
 extern	OPNA		g_opna[OPNA_MAX];
 extern	_PCM86		g_pcm86;
 extern	_CS4231		cs4231;

@@ -224,8 +224,10 @@ static void sound_init(void)
 	pcm86gen_setvol(np2cfg.vol_pcm);
 	cs4231_initialize(rate);
 	amd98_initialize(rate);
+#if defined(SUPPORT_OPL3)
 	oplgen_initialize(rate);
 	oplgen_setvol(np2cfg.vol_fm);
+#endif	// defined(SUPPORT_OPL3)
 }
 
 static void sound_term(void) {

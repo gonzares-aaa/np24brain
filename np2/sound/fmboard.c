@@ -13,7 +13,9 @@
 #if defined(SUPPORT_PX)
 #include	"boardpx.h"
 #endif	// defined(SUPPORT_PX)
+#if defined(SUPPORT_OPL3)
 #include	"boardso.h"
+#endif	// defined(SUPPORT_OPL3)
 #include	"amd98.h"
 #include	"pcm86io.h"
 #include	"cs4231io.h"
@@ -26,7 +28,9 @@
 
 
 	SOUNDID g_nSoundID;
+#if defined(SUPPORT_OPL3)
 	OPL3 g_opl3;
+#endif	// defined(SUPPORT_OPL3)
 	OPNA g_opna[OPNA_MAX];
 
 	_PCM86		g_pcm86;
@@ -129,7 +133,9 @@ void fmboard_construct(void)
 	{
 		opna_construct(&g_opna[i]);
 	}
+#if defined(SUPPORT_OPL3)
 	opl3_construct(&g_opl3);
+#endif	// defined(SUPPORT_OPL3)
 }
 
 /**
@@ -143,7 +149,9 @@ void fmboard_destruct(void)
 	{
 		opna_destruct(&g_opna[i]);
 	}
+#if defined(SUPPORT_OPL3)
 	opl3_destruct(&g_opl3);
+#endif	// defined(SUPPORT_OPL3)
 }
 
 /**
@@ -164,7 +172,9 @@ void fmboard_reset(const NP2CFG *pConfig, SOUNDID nSoundID)
 		{
 			opna_reset(&g_opna[i], 0);
 		}
+#if defined(SUPPORT_OPL3)
 		opl3_reset(&g_opl3, 0);
+#endif	// defined(SUPPORT_OPL3)
 	}
 
 	extfn = NULL;
@@ -210,6 +220,7 @@ void fmboard_reset(const NP2CFG *pConfig, SOUNDID nSoundID)
 		case SOUNDID_AMD98:
 			break;
 
+#if defined(SUPPORT_OPL3)
 		case SOUNDID_SOUNDORCHESTRA:
 			boardso_reset(pConfig, FALSE);
 			break;
@@ -217,6 +228,7 @@ void fmboard_reset(const NP2CFG *pConfig, SOUNDID nSoundID)
 		case SOUNDID_SOUNDORCHESTRAV:
 			boardso_reset(pConfig, TRUE);
 			break;
+#endif	// defined(SUPPORT_OPL3)
 
 #if defined(SUPPORT_PX)
 		case SOUNDID_PX1:
@@ -278,10 +290,12 @@ void fmboard_bind(void) {
 			amd98_bind();
 			break;
 
+#if defined(SUPPORT_OPL3)
 		case SOUNDID_SOUNDORCHESTRA:
 		case SOUNDID_SOUNDORCHESTRAV:
 			boardso_bind();
 			break;
+#endif	// defined(SUPPORT_OPL3)
 
 #if defined(SUPPORT_PX)
 		case SOUNDID_PX1:

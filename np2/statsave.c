@@ -766,7 +766,9 @@ enum
 	FLAG_AMD98		= 0x0040,
 	FLAG_PCM86		= 0x0080,
 	FLAG_CS4231		= 0x0100,
+#if defined(SUPPORT_OPL3)
 	FLAG_OPL3		= 0x0200
+#endif	// defined(SUPPORT_OPL3)
 };
 
 /**
@@ -805,9 +807,11 @@ static UINT GetSoundFlags(SOUNDID nSoundID)
 		case SOUNDID_AMD98:
 			return FLAG_AMD98;
 
+#if defined(SUPPORT_OPL3)
 		case SOUNDID_SOUNDORCHESTRA:
 		case SOUNDID_SOUNDORCHESTRAV:
 			return FLAG_OPNA1 | FLAG_OPL3;
+#endif	// defined(SUPPORT_OPL3)
 
 #if defined(SUPPORT_PX)
 		case SOUNDID_PX1:
@@ -854,10 +858,12 @@ static int flagsave_fm(STFLAGH sfh, const SFENTRY *tbl)
 	{
 		ret |= amd98_sfsave(sfh, tbl);
 	}
+#if defined(SUPPORT_OPL3)
 	if (nSaveFlags & FLAG_OPL3)
 	{
 		ret |= opl3_sfsave(&g_opl3, sfh, tbl);
 	}
+#endif	// defined(SUPPORT_OPL3)
 	return ret;
 }
 
@@ -896,10 +902,12 @@ static int flagload_fm(STFLAGH sfh, const SFENTRY *tbl)
 	{
 		ret |= amd98_sfload(sfh, tbl);
 	}
+#if defined(SUPPORT_OPL3)
 	if (nSaveFlags & FLAG_OPL3)
 	{
 		ret |= opl3_sfload(&g_opl3, sfh, tbl);
 	}
+#endif	// defined(SUPPORT_OPL3)
 
 	// ïúå≥ÅB Ç±ÇÍà⁄ìÆÇ∑ÇÈÇ±Ç∆ÅI
 	pcm86gen_update();

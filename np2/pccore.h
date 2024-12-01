@@ -51,9 +51,10 @@ enum tagSoundId
 	SOUNDID_SPEAKBOARD			= 0x20,		/*!< Speak board */
 	SOUNDID_SPARKBOARD			= 0x40,		/*!< Spark board */
 	SOUNDID_AMD98				= 0x80,		/*!< AMD-98 */
+#if defined(SUPPORT_OPL3)
 	SOUNDID_SOUNDORCHESTRA		= 0x32,		/*!< SOUND ORCHESTRA */
 	SOUNDID_SOUNDORCHESTRAV		= 0x82,		/*!< SOUND ORCHESTRA-V */
-
+#endif	// defined(SUPPORT_OPL3)
 #if defined(SUPPORT_PX)
 	SOUNDID_PX1					= 0x30,
 	SOUNDID_PX2					= 0x50,
