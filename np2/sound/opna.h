@@ -45,6 +45,7 @@ struct tagOpnaState
 	UINT8	status;
 	UINT8	irq;
 	UINT8	intr;
+	UINT8	padding[3];
 	UINT8	keyreg[8];
 	UINT8	reg[0x200];
 };
