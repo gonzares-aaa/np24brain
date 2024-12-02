@@ -39,7 +39,11 @@ void AsioDriverList::EnumerateDrivers()
 
 			TCHAR szClsId[256];
 			ULONG nSize = _countof(szClsId);
+#if (_MSC_VER >= 1300 /* Visual Studio 2002 */)
+			if (drv.QueryStringValue(TEXT("clsid"), szClsId, &nSize) != ERROR_SUCCESS)
+#else	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 			if (drv.QueryValue(szClsId, TEXT("clsid"), &nSize) != ERROR_SUCCESS)
+#endif	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 			{
 				continue;
 			}
@@ -56,7 +60,11 @@ void AsioDriverList::EnumerateDrivers()
 			}
 
 			nSize = _countof(info.szDriverName);
+#if (_MSC_VER >= 1300 /* Visual Studio 2002 */)
+			if (drv.QueryStringValue(TEXT("description"), info.szDriverName, &nSize) != ERROR_SUCCESS)
+#else	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 			if (drv.QueryValue(info.szDriverName, TEXT("description"), &nSize) != ERROR_SUCCESS)
+#endif	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 			{
 				::lstrcpyn(info.szDriverName, szKeyName, _countof(info.szDriverName));
 			}
@@ -85,7 +93,11 @@ bool AsioDriverList::FindDrvPath(LPCTSTR lpClsId, LPTSTR lpDllPath, UINT cchDllP
 	}
 
 	ULONG nSize = cchDllPath;
+#if (_MSC_VER >= 1300 /* Visual Studio 2002 */)
+	if (inproc.QueryStringValue(NULL, lpDllPath, &nSize) != ERROR_SUCCESS)
+#else	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 	if (inproc.QueryValue(lpDllPath, NULL, &nSize) != ERROR_SUCCESS)
+#endif	// (_MSC_VER >= 1300 /* Visual Studio 2002 */)
 	{
 		return false;
 	}

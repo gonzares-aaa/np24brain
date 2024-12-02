@@ -420,7 +420,7 @@ void CToolWnd::CreateSubItems()
 		{
 			sub = CreateWindow(cls, p->text, WS_CHILD | WS_VISIBLE | style,
 							p->posx, p->posy, p->width, p->height,
-							m_hWnd, (HMENU)(i + IDC_BASE), CWndProc::GetInstanceHandle(), NULL);
+							m_hWnd, reinterpret_cast<HMENU>(static_cast<INT_PTR>(i + IDC_BASE)), CWndProc::GetInstanceHandle(), NULL);
 		}
 		m_sub[i] = sub;
 		m_subproc[i] = NULL;

@@ -84,7 +84,7 @@ bool CVstEffect::Load(LPCTSTR lpVst)
 	::PathRemoveFileSpec(szDir);
 
 	USES_CONVERSION;
-	m_lpDir = ::strdup(T2A(szDir));
+	m_lpDir = _strdup(T2A(szDir));
 
 #else	// _WIN32
 
