@@ -12,7 +12,8 @@ extern char envshift[EVC_ENT];
 extern char sinshift[SIN_ENT];
 #endif	/* defined(OPNGENX86) */
 
-#define	CALCENV(e, c, s)													\
+/** エンベロープ計算 */
+#define CALCENV(e, c, s)													\
 	(c)->slot[(s)].freq_cnt += (c)->slot[(s)].freq_inc;						\
 	(c)->slot[(s)].env_cnt += (c)->slot[(s)].env_inc;						\
 	if ((c)->slot[(s)].env_cnt >= (c)->slot[(s)].env_end)					\
@@ -45,18 +46,29 @@ extern char sinshift[SIN_ENT];
 					opncfg.envcurve[(c)->slot[(s)].env_cnt >> ENV_BITS];
 
 #if defined(OPNGENX86)
+/**
+ * SLOT 出力
+ * @param[in] e エンベローブ
+ * @param[in] c カーブ
+ * @return 出力
+ */
 static SINT32 SLOTOUT(SINT32 e, SINT32 c)
 {
 	c = (c >> (FREQ_BITS - SIN_BITS)) & (SIN_ENT - 1);
 	return (opncfg.sintable[c] * opncfg.envtable[e]) >> (sinshift[c] + envshift[e]);
 }
 #else	/* defined(OPNGENX86) */
+/** SLOT 出力 */
 #define SLOTOUT(e, c)														\
 	((opncfg.sintable[((c) >> (FREQ_BITS - SIN_BITS)) & (SIN_ENT - 1)]		\
 			* opncfg.envtable[(e)]) >> (ENVTBL_BIT + SINTBL_BIT - TL_BITS))
 #endif	/* defined(OPNGENX86) */
 
-
+/**
+ * チャネル計算
+ * @param[in] opngen ハンドル
+ * @param[in] ch チャネル
+ */
 static void calcratechannel(OPNGEN opngen, OPNCH *ch)
 {
 	SINT32 envout;
@@ -112,6 +124,12 @@ static void calcratechannel(OPNGEN opngen, OPNCH *ch)
 	}
 }
 
+/**
+ * Mix
+ * @param[in] opngen ハンドル
+ * @param[out] pcm バッファ
+ * @param[in] count サンプル数
+ */
 void SOUNDCALL opngen_getpcm(OPNGEN opngen, SINT32 *pcm, UINT count)
 {
 	SINT32 samp_l;
@@ -194,6 +212,12 @@ void SOUNDCALL opngen_getpcm(OPNGEN opngen, SINT32 *pcm, UINT count)
 	} while (--count);
 }
 
+/**
+ * Mix
+ * @param[in] opngen ハンドル
+ * @param[out] pcm バッファ
+ * @param[in] count サンプル数
+ */
 void SOUNDCALL opngen_getpcmvr(OPNGEN opngen, SINT32 *pcm, UINT count)
 {
 	SINT32 samp_l;

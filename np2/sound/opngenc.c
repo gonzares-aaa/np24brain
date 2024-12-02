@@ -9,47 +9,72 @@
 #include "opngencfg.h"
 #include "pccore.h"
 
+#define	OPM_ARRATE		 399128L	/*!< AR レート */
+#define	OPM_DRRATE		5514396L	/*!< DR レート */
 
-#define	OPM_ARRATE		 399128L
-#define	OPM_DRRATE		5514396L
+#define	EG_STEP			(96.0 / EVC_ENT)					/*!< dB step */
+#define	SC(db)			((SINT32)((db) * ((3.0 / EG_STEP) * (1 << ENV_BITS))) + EC_DECAY)		/*!< スケール */
 
-#define	EG_STEP			(96.0 / EVC_ENT)					/* dB step */
-#define	SC(db)			(SINT32)((db) * ((3.0 / EG_STEP) * (1 << ENV_BITS))) + EC_DECAY
+	OPNCFG opncfg;					/*!< コンフィグ */
 
-
-	OPNCFG	opncfg;
 #ifdef OPNGENX86
-	char	envshift[EVC_ENT];
-	char	sinshift[SIN_ENT];
+	char envshift[EVC_ENT];			/*!< シフタ */
+	char sinshift[SIN_ENT];			/*!< シフタ */
 #endif
 
+static SINT32 detunetable[8][32];	/*!< デチューン */
+static SINT32 attacktable[94];		/*!< アタック */
+static SINT32 decaytable[94];		/*!< ディケイ */
 
-static	SINT32	detunetable[8][32];
-static	SINT32	attacktable[94];
-static	SINT32	decaytable[94];
+/** ディケイ レベル */
+static const SINT32 decayleveltable[16] =
+{
+	SC( 0),SC( 1),SC( 2),SC( 3),SC( 4),SC( 5),SC( 6),SC( 7),
+	SC( 8),SC( 9),SC(10),SC(11),SC(12),SC(13),SC(14),SC(31)
+};
 
-static const SINT32	decayleveltable[16] = {
-		 			SC( 0),SC( 1),SC( 2),SC( 3),SC( 4),SC( 5),SC( 6),SC( 7),
-		 			SC( 8),SC( 9),SC(10),SC(11),SC(12),SC(13),SC(14),SC(31)};
-static const UINT8 multipletable[] = {
-			    	1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30};
-static const SINT32 nulltable[] = {
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-static const UINT8 kftable[16] = {0,0,0,0,0,0,0,1,2,3,3,3,3,3,3,3};
-static const UINT8 dttable[] = {
-					0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-					0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-					0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2,
-					2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8,
-					1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5,
-					5, 6, 6, 7, 8, 8, 9,10,11,12,13,14,16,16,16,16,
-					2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7,
-					8, 8, 9,10,11,12,13,14,16,17,19,20,22,22,22,22};
+/** マルチプル */
+static const UINT8 multipletable[] =
+{
+	1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30
+};
+
+/** NULL テーブル */
+static const SINT32 nulltable[] =
+{
+	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+};
+
+/** KF */
+static const UINT8 kftable[16] =
+{
+	0,0,0,0,0,0,0,1,2,3,3,3,3,3,3,3
+};
+
+/** DT */
+static const UINT8 dttable[] =
+{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2,
+	2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8,
+	1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5,
+	5, 6, 6, 7, 8, 8, 9,10,11,12,13,14,16,16,16,16,
+	2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7,
+	8, 8, 9,10,11,12,13,14,16,17,19,20,22,22,22,22
+};
+
+/** 拡張スロット */
 static const int extendslot[4] = {2, 3, 1, 0};
+
+/** スロット */
 static const int fmslot[4] = {0, 2, 1, 3};
 
-
+/**
+ * 初期化
+ * @param[in] rate レート
+ */
 void opngen_initialize(UINT rate)
 {
 	UINT	ratebit;
@@ -179,6 +204,10 @@ void opngen_initialize(UINT rate)
 	}
 }
 
+/**
+ * ボリューム設定
+ * @param[in] vol ボリューム
+ */
 void opngen_setvol(UINT vol)
 {
 	opncfg.fmvol = vol * 5 / 4;
@@ -187,6 +216,11 @@ void opngen_setvol(UINT vol)
 #endif
 }
 
+/**
+ * VR 設定
+ * @param[in] channel チャネル
+ * @param[in] value 値
+ */
 void opngen_setVR(REG8 channel, REG8 value)
 {
 	if ((channel & 3) && (value))
@@ -201,9 +235,13 @@ void opngen_setVR(REG8 channel, REG8 value)
 	}
 }
 
-
 /* ---- */
 
+/**
+ * アルゴリズム更新
+ * @param[in] opngen ハンドル
+ * @param[in] ch チャネル
+ */
 static void set_algorithm(OPNGEN opngen, OPNCH *ch)
 {
 	SINT32	*outd;
@@ -285,12 +323,22 @@ static void set_algorithm(OPNGEN opngen, OPNCH *ch)
 	ch->outslot = outslot;
 }
 
+/**
+ * DT1/MUL
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_dt1_mul(OPNSLOT *slot, REG8 value)
 {
 	slot->multiple = (SINT32)multipletable[value & 0x0f];
 	slot->detune1 = detunetable[(value >> 4) & 7];
 }
 
+/**
+ * TL
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_tl(OPNSLOT *slot, REG8 value)
 {
 #if (EVC_BITS >= 7)
@@ -300,6 +348,11 @@ static void set_tl(OPNSLOT *slot, REG8 value)
 #endif
 }
 
+/**
+ * KS/AR
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_ks_ar(OPNSLOT *slot, REG8 value)
 {
 	slot->keyscalerate = ((~value) >> 6) & 3;
@@ -312,6 +365,11 @@ static void set_ks_ar(OPNSLOT *slot, REG8 value)
 	}
 }
 
+/**
+ * D1R
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_d1r(OPNSLOT *slot, REG8 value)
 {
 	value &= 0x1f;
@@ -323,6 +381,11 @@ static void set_d1r(OPNSLOT *slot, REG8 value)
 	}
 }
 
+/**
+ * DT2/D2R
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_dt2_d2r(OPNSLOT *slot, REG8 value)
 {
 	value &= 0x1f;
@@ -341,6 +404,11 @@ static void set_dt2_d2r(OPNSLOT *slot, REG8 value)
 	}
 }
 
+/**
+ * D1R/RR
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_d1l_rr(OPNSLOT *slot, REG8 value)
 {
 	slot->decaylevel = decayleveltable[(value >> 4)];
@@ -359,6 +427,11 @@ static void set_d1l_rr(OPNSLOT *slot, REG8 value)
 	}
 }
 
+/**
+ * SSG-EG
+ * @param[in] slot スロット
+ * @param[in] value 値
+ */
 static void set_ssgeg(OPNSLOT *slot, REG8 value)
 {
 	value &= 0xf;
@@ -378,6 +451,10 @@ static void set_ssgeg(OPNSLOT *slot, REG8 value)
 	}
 }
 
+/**
+ * チャネル更新
+ * @param[in] ch チャネル
+ */
 static void channleupdate(OPNCH *ch)
 {
 	UINT	i;
@@ -426,6 +503,10 @@ static void channleupdate(OPNCH *ch)
 
 /* ---- */
 
+/**
+ * リセット
+ * @param[in] opngen ハンドル
+ */
 void opngen_reset(OPNGEN opngen)
 {
 	OPNCH	*ch;
@@ -463,6 +544,12 @@ void opngen_reset(OPNGEN opngen)
 	}
 }
 
+/**
+ * コンフィグ
+ * @param[in] opngen ハンドル
+ * @param[in] maxch 最大チャネル
+ * @param[in] flag フラグ
+ */
 void opngen_setcfg(OPNGEN opngen, REG8 maxch, UINT32 flag)
 {
 	OPNCH	*ch;
@@ -496,6 +583,12 @@ void opngen_setcfg(OPNGEN opngen, REG8 maxch, UINT32 flag)
 	}
 }
 
+/**
+ * 拡張チャネル設定
+ * @param[in] opngen ハンドル
+ * @param[in] chnum チャネル
+ * @param[in] data データ
+ */
 void opngen_setextch(OPNGEN opngen, UINT chnum, REG8 data)
 {
 	OPNCH	*ch;
@@ -504,6 +597,13 @@ void opngen_setextch(OPNGEN opngen, UINT chnum, REG8 data)
 	ch[chnum].extop = data;
 }
 
+/**
+ * レジスタ
+ * @param[in] opngen ハンドル
+ * @param[in] chbase チャネル ベース
+ * @param[in] reg レジスタ
+ * @param[in] value 値
+ */
 void opngen_setreg(OPNGEN opngen, REG8 chbase, UINT reg, REG8 value)
 {
 	UINT	chpos;
@@ -609,6 +709,12 @@ void opngen_setreg(OPNGEN opngen, REG8 chbase, UINT reg, REG8 value)
 	}
 }
 
+/**
+ * キーオン
+ * @param[in] opngen ハンドル
+ * @param[in] chnum チャネル
+ * @param[in] value 値
+ */
 void opngen_keyon(OPNGEN opngen, UINT chnum, REG8 value)
 {
 	OPNCH	*ch;
@@ -657,6 +763,10 @@ void opngen_keyon(OPNGEN opngen, UINT chnum, REG8 value)
 	}
 }
 
+/**
+ * CSM
+ * @param[in] opngen ハンドル
+ */
 void opngen_csm(OPNGEN opngen)
 {
 	opngen_keyon(opngen, 2, 0x02);
