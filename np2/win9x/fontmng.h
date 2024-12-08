@@ -4,8 +4,10 @@ enum {
 	FDAT_PROPORTIONAL	= 0x02,
 	FDAT_ALIAS			= 0x04,
 	FDAT_ANSI			= 0x08,
-	FDAT_SHIFTJIS		= 0x10
+	FDAT_CP932			= 0x10
 };
+
+#define FDAT_SHIFTJIS	FDAT_CP932
 
 enum {
 	FDAT_DEPTH			= 64,

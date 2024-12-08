@@ -116,7 +116,7 @@ void *fontmng_create(int size, UINT type, const OEMCHAR *fontface) {
 		}
 		fontface = deffont[deffontnum];
 	}
-	charset = (type & FDAT_SHIFTJIS)?SHIFTJIS_CHARSET:DEFAULT_CHARSET;
+	charset = (type & FDAT_CP932)?SHIFTJIS_CHARSET:DEFAULT_CHARSET;
 	ret->hfont = CreateFont(size, 0,
 						FW_DONTCARE, FW_DONTCARE, weight,
 						FALSE, FALSE, FALSE, charset,
