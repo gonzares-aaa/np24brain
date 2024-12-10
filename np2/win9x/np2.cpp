@@ -55,6 +55,7 @@
 #include "timing.h"
 #include "keystat.h"
 #include "debugsub.h"
+#include "misc/monitorapi.hpp"
 #include "subwnd/kdispwnd.h"
 #include "subwnd/mdbgwnd.h"
 #include "subwnd/skbdwnd.h"
@@ -284,25 +285,23 @@ static void changescreen(UINT8 newmode) {
 	}
 }
 
-static void wincentering(HWND hWnd) {
-
-	RECT	rc;
-	int		width;
-	int		height;
-
+/**
+ * ƒZƒ“ƒ^ƒŠƒ“ƒO
+ */
+static void wincentering(HWND hWnd)
+{
+	RECT rc;
 	GetWindowRect(hWnd, &rc);
-	width = rc.right - rc.left;
-	height = rc.bottom - rc.top;
-	np2oscfg.winx = (GetSystemMetrics(SM_CXSCREEN) - width) / 2;
-	np2oscfg.winy = (GetSystemMetrics(SM_CYSCREEN) - height) / 2;
-	if (np2oscfg.winx < 0) {
-		np2oscfg.winx = 0;
-	}
-	if (np2oscfg.winy < 0) {
-		np2oscfg.winy = 0;
-	}
+	const LONG nWidth = rc.right - rc.left;
+	const LONG nHeight = rc.bottom - rc.top;
+	RECT rcMonitor;
+	GetMonitorRect(hWnd, rcMonitor);
+	const LONG x = ((rcMonitor.right - rcMonitor.left) - nWidth) / 2;
+	const LONG y = ((rcMonitor.bottom - rcMonitor.top) - nHeight) / 2;
+	np2oscfg.winx = max(x, 0) + rcMonitor.left;
+	np2oscfg.winy = max(y, 0) + rcMonitor.top;
 	sysmng_update(SYS_UPDATEOSCFG);
-	MoveWindow(g_hWndMain, np2oscfg.winx, np2oscfg.winy, width, height, TRUE);
+	MoveWindow(g_hWndMain, np2oscfg.winx, np2oscfg.winy, nWidth, nHeight, TRUE);
 }
 
 void np2active_renewal(void) {										// ver0.30
