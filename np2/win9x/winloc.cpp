@@ -48,6 +48,28 @@ void winloc_setclientsize(HWND hwnd, int width, int height) {
 
 // ----
 
+/**
+ * 絶対値の差
+ * @param[in] a 値1
+ * @param[in] b 値2
+ * @return 差
+ */
+inline int abscmp(int a, int b)
+{
+	return abs(a) - abs(b);
+}
+
+/**
+ * 絶対値の小さい方を返す
+ * @param[in] a 値1
+ * @param[in] b 値2
+ * @return 最小値
+ */
+inline int absmin(int a, int b)
+{
+	return (abscmp(a, b) < 0) ? a : b;
+}
+
 void winloc_movingstart(WINLOC *wl) {
 
 	ZeroMemory(wl, sizeof(WINLOC));
@@ -58,7 +80,6 @@ void winloc_movingproc(WINLOC *wl, RECT *rect) {
 	RECT	workrc;
 	int		winlx;
 	int		winly;
-	int		d;
 
 	GetWorkAreaFromRect(rect, workrc);
 	winlx = rect->right - rect->left;
@@ -91,17 +112,8 @@ void winloc_movingproc(WINLOC *wl, RECT *rect) {
 	}
 
 	if (!(wl->flag & 1)) {
-		do {
-			d = rect->left - workrc.left;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-			d = rect->right - workrc.right;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-		} while(0);
-		if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
+		const int d = absmin(rect->left - workrc.left, rect->right - workrc.right);
+		if (abs(d) < SNAPDOTPULL) {
 			rect->left -= d;
 			rect->right = rect->left + winlx;
 			wl->flag |= 1;
@@ -110,17 +122,8 @@ void winloc_movingproc(WINLOC *wl, RECT *rect) {
 		}
 	}
 	if (!(wl->flag & 2)) {
-		do {
-			d = rect->top - workrc.top;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-			d = rect->bottom - workrc.bottom;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-		} while(0);
-		if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
+		const int d = absmin(rect->top - workrc.top, rect->bottom - workrc.bottom);
+		if (abs(d) < SNAPDOTPULL) {
 			rect->top -= d;
 			rect->bottom = rect->top + winly;
 			wl->flag |= 2;
@@ -324,40 +327,35 @@ void winlocex_setholdwnd(WINLOCEX wle, HWND hold) {
 static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 
 	int		d;
+	UINT	nNearest;
 	WLEXWND	*wnd;
 	UINT	i;
 	RECT	workrc;
 
 	d = SNAPDOTPULL;
+	nNearest = 0;
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (!wnd->connect) {
+			int dd = SNAPDOTPULL;
 			if ((rect->bottom >= wnd->rect.top) &&
 				(rect->top <= wnd->rect.bottom)) {
-				d = rect->left - wnd->rect.right;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
-				d = rect->right - wnd->rect.left;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
+				dd = absmin(dd, rect->left - wnd->rect.right);
+				dd = absmin(dd, rect->right - wnd->rect.left);
 			}
 			if ((rect->bottom == wnd->rect.top) ||
 				(rect->top == wnd->rect.bottom)) {
-				d = rect->left - wnd->rect.left;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
-				d = rect->right - wnd->rect.right;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
+				dd = absmin(dd, rect->left - wnd->rect.left);
+				dd = absmin(dd, rect->right - wnd->rect.right);
+			}
+			if (abscmp(d, dd) > 0) {
+				d = dd;
+				nNearest = i + 1;
 			}
 		}
 	}
-	if (i < wle->count) {
-		wle->flagx = i + 1;
+	if (nNearest) {
+		wle->flagx = nNearest;
 		rect->left -= d;
 		rect->right -= d;
 		wle->gx = d;
@@ -365,24 +363,23 @@ static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
+	d = SNAPDOTPULL;
+	nNearest = 0;
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (wnd->connect) {
 			GetWorkAreaFromWindow(wnd->hwnd, workrc);
-			d = wnd->rect.left + (rect->left - wle->rect.left)
-															- workrc.left;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-			d = wnd->rect.right + (rect->right - wle->rect.right)
-															- workrc.right;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
+			const int d1 = wnd->rect.left + (rect->left - wle->rect.left) - workrc.left;
+			const int d2 = wnd->rect.right + (rect->right - wle->rect.right) - workrc.right;
+			const int dd = absmin(d1, d2);
+			if (abscmp(d, dd) > 0) {
+				d = dd;
+				nNearest = i + 1;
 			}
 		}
 	}
-	if (i < wle->count) {
-		wle->flagx = (i + 1) << 16;
+	if (nNearest) {
+		wle->flagx = nNearest << 16;
 		rect->left -= d;
 		rect->right -= d;
 		wle->gx = d;
@@ -391,11 +388,8 @@ static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 	}
 
 	GetWorkAreaFromRect(rect, workrc);
-	d = rect->left - workrc.left;
-	if ((d >= SNAPDOTPULL) || (d <= -SNAPDOTPULL)) {
-		d = rect->right - workrc.right;
-	}
-	if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
+	d = absmin(rect->left - workrc.left, rect->right - workrc.right);
+	if (abs(d) < SNAPDOTPULL) {
 		wle->flagx = (UINT)-1;
 		rect->left -= d;
 		rect->right -= d;
@@ -409,40 +403,35 @@ static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 static BOOL gravityy(WINLOCEX wle, RECT *rect) {
 
 	int		d;
+	UINT	nNearest;
 	WLEXWND	*wnd;
 	UINT	i;
 	RECT	workrc;
 
 	d = SNAPDOTPULL;
+	nNearest = 0;
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (!wnd->connect) {
+			int dd = SNAPDOTPULL;
 			if ((rect->right >= wnd->rect.left) &&
 				(rect->left <= wnd->rect.right)) {
-				d = rect->top - wnd->rect.bottom;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
-				d = rect->bottom - wnd->rect.top;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
+				dd = absmin(dd, rect->top - wnd->rect.bottom);
+				dd = absmin(dd, rect->bottom - wnd->rect.top);
 			}
 			if ((rect->right == wnd->rect.left) ||
 				(rect->left == wnd->rect.right)) {
-				d = rect->top - wnd->rect.top;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
-				d = rect->bottom - wnd->rect.bottom;
-				if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-					break;
-				}
+				dd = absmin(dd, rect->top - wnd->rect.top);
+				dd = absmin(dd, rect->bottom - wnd->rect.bottom);
+			}
+			if (abscmp(d, dd) > 0) {
+				d = dd;
+				nNearest = i + 1;
 			}
 		}
 	}
-	if (i < wle->count) {
-		wle->flagy = i + 1;
+	if (nNearest) {
+		wle->flagy = nNearest;
 		rect->top -= d;
 		rect->bottom -= d;
 		wle->gy = d;
@@ -450,24 +439,23 @@ static BOOL gravityy(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
+	d = SNAPDOTPULL;
+	nNearest = 0;
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (wnd->connect) {
 			GetWorkAreaFromWindow(wnd->hwnd, workrc);
-			d = wnd->rect.top + (rect->top - wle->rect.top)
-															- workrc.top;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
-			}
-			d = wnd->rect.bottom + (rect->bottom - wle->rect.bottom)
-															- workrc.bottom;
-			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
-				break;
+			const int d1 = wnd->rect.top + (rect->top - wle->rect.top) - workrc.top;
+			const int d2 = wnd->rect.bottom + (rect->bottom - wle->rect.bottom) - workrc.bottom;
+			const int dd = absmin(d1, d2);
+			if (abscmp(d, dd) > 0) {
+				d = dd;
+				nNearest = i + 1;
 			}
 		}
 	}
-	if (i < wle->count) {
-		wle->flagy = (i + 1) << 16;
+	if (nNearest) {
+		wle->flagy = nNearest << 16;
 		rect->top -= d;
 		rect->bottom -= d;
 		wle->gy = d;
@@ -476,11 +464,8 @@ static BOOL gravityy(WINLOCEX wle, RECT *rect) {
 	}
 
 	GetWorkAreaFromRect(rect, workrc);
-	d = rect->top - workrc.top;
-	if ((d >= SNAPDOTPULL) || (d <= -SNAPDOTPULL)) {
-		d = rect->bottom - workrc.bottom;
-	}
-	if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
+	d = absmin(rect->top - workrc.top, rect->bottom - workrc.bottom);
+	if (abs(d) < SNAPDOTPULL) {
 		wle->flagy = (UINT)-1;
 		rect->top -= d;
 		rect->bottom -= d;
