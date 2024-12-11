@@ -595,7 +595,7 @@ void winlocex_move(WINLOCEX wle) {
 	}
 
 	wnd = (WLEXWND *)(wle + 1);
-	for (i=0; i<wle->count; i++) {
+	for (i=0; i<wle->count; i++, wnd++) {
 		if ((wle->hold == wnd->hwnd) && (wnd->connect)) {
 			break;
 		}
