@@ -567,11 +567,11 @@ void winlocex_moving(WINLOCEX wle, RECT *rect) {
 	// d—Í
 	do {
 		changes = FALSE;
-		if (!wle->flagx) {
-			changes = gravityx(wle, rect);
+		if ((!wle->flagx) && (gravityx(wle, rect))) {
+			changes = TRUE;
 		}
-		if (!wle->flagy) {
-			changes = gravityy(wle, rect);
+		if ((!wle->flagy) && (gravityy(wle, rect))) {
+			changes = TRUE;
 		}
 	} while(changes);
 }
