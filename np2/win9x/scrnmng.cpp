@@ -81,61 +81,9 @@ static	SCRNSURF	scrnsurf;
 
 static void setwindowsize(HWND hWnd, int width, int height)
 {
-	RECT workrc;
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
-	const int scx = GetSystemMetrics(SM_CXSCREEN);
-	const int scy = GetSystemMetrics(SM_CYSCREEN);
-
-	UINT cnt = 2;
-	do
-	{
-		RECT rectwindow;
-		GetWindowRect(hWnd, &rectwindow);
-		RECT rectclient;
-		GetClientRect(hWnd, &rectclient);
-		int winx = (np2oscfg.winx != CW_USEDEFAULT) ? np2oscfg.winx : rectwindow.left;
-		int winy = (np2oscfg.winy != CW_USEDEFAULT) ? np2oscfg.winy : rectwindow.top;
-		int cx = width;
-		cx += np2oscfg.paddingx * 2;
-		cx += rectwindow.right - rectwindow.left;
-		cx -= rectclient.right - rectclient.left;
-		int cy = height;
-		cy += np2oscfg.paddingy * 2;
-		cy += rectwindow.bottom - rectwindow.top;
-		cy -= rectclient.bottom - rectclient.top;
-
-		if (scx < cx)
-		{
-			winx = (scx - cx) / 2;
-		}
-		else
-		{
-			if ((winx + cx) > workrc.right)
-			{
-				winx = workrc.right - cx;
-			}
-			if (winx < workrc.left)
-			{
-				winx = workrc.left;
-			}
-		}
-		if (scy < cy)
-		{
-			winy = (scy - cy) / 2;
-		}
-		else
-		{
-			if ((winy + cy) > workrc.bottom)
-			{
-				winy = workrc.bottom - cy;
-			}
-			if (winy < workrc.top)
-			{
-				winy = workrc.top;
-			}
-		}
-		MoveWindow(hWnd, winx, winy, cx, cy, TRUE);
-	} while (--cnt);
+	width += np2oscfg.paddingx * 2;
+	height += np2oscfg.paddingy * 2;
+	winloc_setclientsize(hWnd, width, height);
 }
 
 static void renewalclientsize(BOOL winloc) {

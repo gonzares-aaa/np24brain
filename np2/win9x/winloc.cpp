@@ -1,6 +1,6 @@
-#include	"compiler.h"
-#include	"winloc.h"
-
+#include "compiler.h"
+#include "winloc.h"
+#include "misc/monitorapi.hpp"
 
 enum {
 	SNAPDOTPULL		= 12,
@@ -11,16 +11,12 @@ enum {
 void winloc_setclientsize(HWND hwnd, int width, int height) {
 
 	RECT	rectDisktop;
-	int		scx;
-	int		scy;
 	UINT	cnt;
 	RECT	rectWindow;
 	RECT	rectClient;
 	int		x, y, w, h;
 
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &rectDisktop, 0);
-	scx = GetSystemMetrics(SM_CXSCREEN);
-	scy = GetSystemMetrics(SM_CYSCREEN);
+	GetWorkAreaFromWindow(hwnd, rectDisktop);
 
 	cnt = 2;
 	do {
@@ -33,27 +29,17 @@ void winloc_setclientsize(HWND hwnd, int width, int height) {
 
 		x = rectWindow.left;
 		y = rectWindow.top;
-		if (scx < w) {
-			x = (scx - w) / 2;
+		if ((x + w) > rectDisktop.right) {
+			x = rectDisktop.right - w;
 		}
-		else {
-			if ((x + w) > rectDisktop.right) {
-				x = rectDisktop.right - w;
-			}
-			if (x < rectDisktop.left) {
-				x = rectDisktop.left;
-			}
+		if (x < rectDisktop.left) {
+			x = rectDisktop.left;
 		}
-		if (scy < h) {
-			y = (scy - h) / 2;
+		if ((y + h) > rectDisktop.bottom) {
+			y = rectDisktop.bottom - h;
 		}
-		else {
-			if ((y + h) > rectDisktop.bottom) {
-				y = rectDisktop.bottom - h;
-			}
-			if (y < rectDisktop.top) {
-				y = rectDisktop.top;
-			}
+		if (y < rectDisktop.top) {
+			y = rectDisktop.top;
 		}
 		MoveWindow(hwnd, x, y, w, h, TRUE);
 	} while(--cnt);
@@ -74,7 +60,7 @@ void winloc_movingproc(WINLOC *wl, RECT *rect) {
 	int		winly;
 	int		d;
 
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
+	GetWorkAreaFromRect(rect, workrc);
 	winlx = rect->right - rect->left;
 	winly = rect->bottom - rect->top;
 
@@ -316,7 +302,7 @@ void winlocex_setholdwnd(WINLOCEX wle, HWND hold) {
 	if ((wle == NULL) || (hold == NULL)) {
 		return;
 	}
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
+	GetWorkAreaFromWindow(hold, workrc);
 	GetWindowRect(hold, &rect);
 	flag = 0;
 	if (workrc.left == rect.left) {
@@ -379,10 +365,10 @@ static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (wnd->connect) {
+			GetWorkAreaFromWindow(wnd->hwnd, workrc);
 			d = wnd->rect.left + (rect->left - wle->rect.left)
 															- workrc.left;
 			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
@@ -404,6 +390,7 @@ static BOOL gravityx(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
+	GetWorkAreaFromRect(rect, workrc);
 	d = rect->left - workrc.left;
 	if ((d >= SNAPDOTPULL) || (d <= -SNAPDOTPULL)) {
 		d = rect->right - workrc.right;
@@ -463,10 +450,10 @@ static BOOL gravityy(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (wnd->connect) {
+			GetWorkAreaFromWindow(wnd->hwnd, workrc);
 			d = wnd->rect.top + (rect->top - wle->rect.top)
 															- workrc.top;
 			if ((d < SNAPDOTPULL) && (d > -SNAPDOTPULL)) {
@@ -488,6 +475,7 @@ static BOOL gravityy(WINLOCEX wle, RECT *rect) {
 		return(TRUE);
 	}
 
+	GetWorkAreaFromRect(rect, workrc);
 	d = rect->top - workrc.top;
 	if ((d >= SNAPDOTPULL) || (d <= -SNAPDOTPULL)) {
 		d = rect->bottom - workrc.bottom;
@@ -601,7 +589,7 @@ void winlocex_move(WINLOCEX wle) {
 		}
 	}
 	if ((i >= wle->count) && (wle->holdflag)) {
-		SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
+		GetWorkAreaFromWindow(wle->hold, workrc);
 		GetWindowRect(wle->hold, &rect);
 		cx = rect.right - rect.left;
 		cy = rect.bottom - rect.top;

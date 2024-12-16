@@ -1,9 +1,9 @@
-#include	"compiler.h"
-#include	<prsht.h>
-#include	"resource.h"
-#include	"winloc.h"
-#include	"np2class.h"
-
+#include "compiler.h"
+#include "np2class.h"
+#include <prsht.h>
+#include "resource.h"
+#include "winloc.h"
+#include "misc/monitorapi.hpp"
 
 const TCHAR np2dlgclass[] = _T("np2dialog");
 
@@ -34,24 +34,22 @@ void np2class_deinitialize(HINSTANCE hinst) {
 
 // ----
 
-void np2class_move(HWND hWnd, int posx, int posy, int cx, int cy) {
-
-	RECT	workrc;
-
-	SystemParametersInfo(SPI_GETWORKAREA, 0, &workrc, 0);
-
-	if (workrc.right < (posx + cx)) {
-		posx = workrc.right - cx;
-	}
-	if (workrc.left > posx) {
-		posx = workrc.left;
-	}
-	if (workrc.bottom < (posy + cy)) {
-		posy = workrc.bottom - cy;
-	}
-	if (workrc.top > posy) {
-		posy = workrc.top;
-	}
+/**
+ * ウィンドウの移動
+ * @param[in] hWnd ウィンドウ
+ * @param[in] posx X
+ * @param[in] posY Y
+ * @param[in] cx 幅
+ * @param[in] cy 高さ
+ */
+void np2class_move(HWND hWnd, int posx, int posy, int cx, int cy)
+{
+	RECT rcWorkArea;
+	GetWorkAreaFromWindow(hWnd, rcWorkArea);
+	posx = min(posx, rcWorkArea.right - cx);
+	posx = max(posx, rcWorkArea.left);
+	posy = min(posy, rcWorkArea.bottom - cy);
+	posy = max(posy, rcWorkArea.top);
 	MoveWindow(hWnd, posx, posy, cx, cy, TRUE);
 }
 
