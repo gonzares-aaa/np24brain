@@ -1269,6 +1269,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 			if (np2oscfg.WINSNAP) {
 				winlocex_moving(smwlex, (RECT *)lParam);
 			}
+			winlocex_move(smwlex);
 			break;
 
 		case WM_SIZING:

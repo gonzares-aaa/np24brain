@@ -617,6 +617,7 @@ void winlocex_move(WINLOCEX wle) {
 	GetWindowRect(wle->base, &baserect);
 	dx = baserect.left - wle->rect.left;
 	dy = baserect.top - wle->rect.top;
+	wle->rect = baserect;
 	wnd = (WLEXWND *)(wle + 1);
 	for (i=0; i<wle->count; i++, wnd++) {
 		if (wnd->connect) {
