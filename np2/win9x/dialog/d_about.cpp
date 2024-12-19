@@ -58,7 +58,7 @@ BOOL CAboutDlg::OnInitDialog()
 	milstr_ncpy(szWork, s_np2title, _countof(szWork));
 	milstr_ncat(szWork, np2version, _countof(szWork));
 #if defined(NP2VER_WIN9X)
-	milstr_ncat(szWork, NP2VER_WIN9X, _countof(szWork));
+	milstr_ncat(szWork, TEXT(NP2VER_WIN9X), _countof(szWork));
 #endif
 	SetDlgItemText(IDC_NP2VER, szWork);
 
