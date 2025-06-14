@@ -145,5 +145,3 @@ biosfdcwait:	nop						; b4
 %include	'vect1a.x86'
 %include	'vect1f.x86'
 
-	ends
-
