@@ -1,7 +1,7 @@
 
-#if defined(X11) && (defined(i386) || defined(__i386__))
+#if defined(_WIN32) || defined(__i386__) || defined(__x86_64__)
 #define	INHIBIT_WORDP(m)	((m) >= (I286_MEMWRITEMAX - 1))
-#elif (defined(ARM) || defined(X11)) && defined(BYTESEX_LITTLE)
+#elif defined(BYTESEX_LITTLE)
 #define	INHIBIT_WORDP(m)	(((m) & 1) || ((m) >= I286_MEMWRITEMAX))
 #else
 #define	INHIBIT_WORDP(m)	(1)
