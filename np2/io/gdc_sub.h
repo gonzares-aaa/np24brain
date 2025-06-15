@@ -25,13 +25,13 @@ typedef void (*GDCSUBFN)(UINT32 csrw, const GDCVECT *vect,
 extern "C" {
 #endif
 
-#if !defined(MEMOPTIMIZE) || (MEMOPTIMIZE < 2)
+#if 1
 extern const UINT8 gdcbitreverse[0x100];
 #define	GDCPATREVERSE(d)		gdcbitreverse[(d) & 0xff]
-#else
+#else	// 1
 REG8 gdcbitreverse(REG8 data);
 #define	GDCPATREVERSE(d)		gdcbitreverse((REG8)(d))
-#endif
+#endif	// 1
 
 void gdcslavewait(NEVENTITEM item);
 
