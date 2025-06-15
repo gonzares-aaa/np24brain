@@ -1729,19 +1729,19 @@ I286FN _pop_ea(void) {						// 8F:	pop		EA
 I286FN _nop(void) {							// 90: nop / bios func
 
 #if 1										// call BIOS
-	UINT32	adrs;
-
-	adrs = LOW16(I286_IP - 1) + I286_CS_BASE;
+	const UINT32 adrs = LOW16(I286_IP - 1) + I286_CS_BASE;
 	if ((adrs >= 0xf8000) && (adrs < 0x100000)) {
-		biosfunc(adrs);
-		I286_ES_BASE = I286_ES << 4;
-		I286_CS_BASE = I286_CS << 4;
-		I286_SS_BASE = I286_SS << 4;
-		I286_SS_FIX = I286_SS_BASE;
-		I286_DS_BASE = I286_DS << 4;
-		I286_DS_FIX = I286_DS_BASE;
+		if (biosfunc(adrs)) {
+			I286_ES_BASE = I286_ES << 4;
+			I286_CS_BASE = I286_CS << 4;
+			I286_SS_BASE = I286_SS << 4;
+			I286_SS_FIX = I286_SS_BASE;
+			I286_DS_BASE = I286_DS << 4;
+			I286_DS_FIX = I286_DS_BASE;
+		}
 	}
-#endif
+#endif	// 1
+
 	I286_WORKCLOCK(3);
 }
 
