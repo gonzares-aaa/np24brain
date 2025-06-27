@@ -220,7 +220,7 @@ I286FN v30_popf(void) {						// 9D:	popf
 	REGPOP0(I286_FLAG)
 	I286_FLAG |= 0xf000;
 	I286_OV = I286_FLAG & O_FLAG;
-	I286_FLAG &= (0xfff ^ O_FLAG);
+	I286_FLAG &= ~O_FLAG;
 	I286_TRAP = ((I286_FLAG & 0x300) == 0x300);
 	I286IRQCHECKTERM
 }
