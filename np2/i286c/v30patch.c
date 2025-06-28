@@ -216,13 +216,21 @@ I286FN v30_pushf(void) {					// 9C:	pushf
 
 I286FN v30_popf(void) {						// 9D:	popf
 
+	UINT	flag;
+
+	REGPOP0(flag)
+	flag |= 0xf000;
+	I286_OV = flag & O_FLAG;
+	I286_FLAG = flag & (~O_FLAG);
+	I286_TRAP = ((flag & 0x300) == 0x300);
 	I286_WORKCLOCK(5);
-	REGPOP0(I286_FLAG)
-	I286_FLAG |= 0xf000;
-	I286_OV = I286_FLAG & O_FLAG;
-	I286_FLAG &= ~O_FLAG;
-	I286_TRAP = ((I286_FLAG & 0x300) == 0x300);
+#if defined(INTR_FAST)
+	if ((I286_TRAP) || ((flag & I_FLAG) && (PICEXISTINTR))) {
+		I286IRQCHECKTERM
+	}
+#else
 	I286IRQCHECKTERM
+#endif
 }
 
 I286FN v30shift_ea8_data8(void) {			// C0:	shift	EA8, DATA8

@@ -268,7 +268,20 @@ I286 v30_popf(void) {							// 9D: popf
 				and		ah, 3
 				cmp		ah, 3
 				sete	I286_TRAP
-				I286IRQCHECKTERM
+
+				je		irqcheck				// fast_intr
+				test	ah, 2
+				je		nextop
+				mov		al, pic.pi[0 * (type _PICITEM)].imr
+				mov		ah, pic.pi[1 * (type _PICITEM)].imr
+				not		ax
+				test	al, pic.pi[0 * (type _PICITEM)].irr
+				jne		irqcheck
+				test	ah, pic.pi[1 * (type _PICITEM)].irr
+				jne		irqcheck
+nextop:			ret
+
+irqcheck:		I286IRQCHECKTERM
 		}
 }
 
