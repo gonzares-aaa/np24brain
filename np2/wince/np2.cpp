@@ -38,6 +38,11 @@
 #include	"sysmenu.h"
 #include	"softkbd.h"
 
+// ★ローマ字入力対応 ここから追加
+#include "romaji.h"
+extern void winkbd_process_romaji(void);
+extern void winkbd_init_keymaps(void); // ★これを追加
+// ★ここまで追加
 
 static const TCHAR szAppCaption[] = _T("Neko Project II");
 static const TCHAR szClassName[] = _T("NP2-MainWindow");
@@ -161,17 +166,22 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 #endif
 
 		case WM_KEYDOWN:
-			if (wParam == VK_F11) {
-				if (menuvram == NULL) {
-					sysmenu_menuopen(0, 0, 0);
-				}
-				else {
-					menubase_close();
-				}
-			}
-			else {
+//	VK_F11=[文字切替]キーはキーバインド切替で使うため無効化
+//			if (wParam == VK_F11) {
+//				if (menuvram == NULL) {
+//					sysmenu_menuopen(0, 0, 0);
+//				}
+//				else {
+//					menubase_close();
+//				}
+
+//			if (wParam == VK_PRIOR) {	// ^^ (PageUp) = 通常キーモード
+//				keymode_change(0);
+//			} else if (wParam == VK_NEXT) {	// vv (PageDown) = マウスキーモード
+//				keymode_change(3);
+//			} else {
 				winkbd_keydown(wParam, lParam);
-			}
+//			}
 			break;
 
 		case WM_KEYUP:
@@ -339,6 +349,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 		return(0);
 	}
 
+	// jp localization
+	SetSystemDefaultLCID(1041);
+	PostMessage(HWND_BROADCAST, WM_WININICHANGE, 0, INI_INTL);
+
 #if defined(OEMCHAR_SAME_TCHAR)
 	GetModuleFileName(NULL, modulefile, NELEMENTS(modulefile));
 #else
@@ -430,6 +444,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 	S98_init();
 
 	pccore_reset();
+
+	// ★ローマ字入力対応 ここから追加
+//	MessageBox(NULL, TEXT("romaji_init call."), TEXT("DEBUG"), MB_OK);
+	romaji_init(); 
+	winkbd_init_keymaps(); // 起動時に1回だけキーマップを作る
+//	MessageBox(NULL, TEXT("romaji_init complete."), TEXT("DEBUG"), MB_OK);
+	// ★ここまで追加
+
 	scrndraw_redraw();
 
 #if defined(WIN32_PLATFORM_PSPC)
@@ -465,6 +487,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 		}
 		else if (sysrunning & SYSRUNNING_FORE) {
 			if (np2oscfg.NOWAIT) {
+				winkbd_process_romaji(); // ★ローマ字入力対応 追加
 				pccore_exec(framecnt == 0);
 				if (np2oscfg.DRAW_SKIP) {			// nowait frame skip
 					framecnt++;
@@ -481,6 +504,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 			}
 			else if (np2oscfg.DRAW_SKIP) {		// frame skip
 				if (framecnt < np2oscfg.DRAW_SKIP) {
+					winkbd_process_romaji(); // ★ローマ字入力対応 追加
 					pccore_exec(framecnt == 0);
 					framecnt++;
 				}
@@ -491,6 +515,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 			else {								// auto skip
 				if (!waitcnt) {
 					UINT cnt;
+					winkbd_process_romaji(); // ★ローマ字入力対応 追加
 					pccore_exec(framecnt == 0);
 					framecnt++;
 					cnt = timing_getcount();

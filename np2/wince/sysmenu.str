@@ -1,6 +1,8 @@
 
 static const OEMCHAR str_emulate[] = OEMTEXT("Emulate");
 static const OEMCHAR str_reset[] = OEMTEXT("Reset");
+static const OEMCHAR str_mute[] = OEMTEXT("Mute");
+static const OEMCHAR str_romaji[] = OEMTEXT("Romaji input");
 static const OEMCHAR str_config[] = OEMTEXT("Configure...");
 static const OEMCHAR str_newdisk[] = OEMTEXT("NewDisk...");
 static const OEMCHAR str_font[] = OEMTEXT("Font...");
@@ -103,8 +105,36 @@ static const OEMCHAR str_joyrapid[] = OEMTEXT("Joy Rapid");
 static const OEMCHAR str_mouserapid[] = OEMTEXT("Mouse Rapid");
 static const OEMCHAR str_about[] = OEMTEXT("About...");
 
+static const OEMCHAR str_quicksave[] = OEMTEXT("Quick Save");
+static const OEMCHAR str_quickload[] = OEMTEXT("Quick Load");
+static const OEMCHAR str_slot1[] = OEMTEXT("Slot 1");
+static const OEMCHAR str_slot2[] = OEMTEXT("Slot 2");
+static const OEMCHAR str_slot3[] = OEMTEXT("Slot 3");
+static const OEMCHAR str_slot4[] = OEMTEXT("Slot 4");
+static const OEMCHAR str_slot5[] = OEMTEXT("Slot 5");
+
+static const MSYSITEM s_qsave[] = {
+		{str_slot1,			NULL,		MID_QUICKSAVE_1,	0},
+		{str_slot2,			NULL,		MID_QUICKSAVE_2,	0},
+		{str_slot3,			NULL,		MID_QUICKSAVE_3,	0},
+		{str_slot4,			NULL,		MID_QUICKSAVE_4,	0},
+		{str_slot5,			NULL,		MID_QUICKSAVE_5,	MENU_DELETED}};
+
+static const MSYSITEM s_qload[] = {
+		{str_slot1,			NULL,		MID_QUICKLOAD_1,	0},
+		{str_slot2,			NULL,		MID_QUICKLOAD_2,	0},
+		{str_slot3,			NULL,		MID_QUICKLOAD_3,	0},
+		{str_slot4,			NULL,		MID_QUICKLOAD_4,	0},
+		{str_slot5,			NULL,		MID_QUICKLOAD_5,	MENU_DELETED}};
+
 static const MSYSITEM s_emu[] = {
 		{str_reset,			NULL,		MID_RESET,			0},
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_quicksave,		s_qsave,	MID_STATIC,			0},
+		{str_quickload,		s_qload,	MID_STATIC,			0},
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_mute,			NULL,		MID_MUTE,			0},
+		{str_romaji,		NULL,		MID_ROMAJI,			0},
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_config,		NULL,		MID_CONFIG,			0},
 		{str_newdisk,		NULL,		MID_NEWDISK,		MENU_GRAY},

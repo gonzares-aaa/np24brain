@@ -13,6 +13,8 @@ void sysmenu_destroy(void);
 
 BOOL sysmenu_menuopen(UINT menutype, int x, int y);
 
+void keymode_change(int type);
+
 #ifdef __cplusplus
 }
 #endif

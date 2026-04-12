@@ -1,0 +1,11 @@
+obj/
+bin/
+*.obj
+*.cod
+
+*.vcl
+*.vcb
+*.vco
+
+#*.dsw
+#*.dsp

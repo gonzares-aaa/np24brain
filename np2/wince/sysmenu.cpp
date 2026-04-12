@@ -26,7 +26,15 @@
 #include	"menustr.h"
 #include	"sysmenu.res"
 #include	"sysmenu.str"
+#include	"quicksave.h"
 
+// Mute Sound
+DWORD mute_before_vol;	// Volume before mute
+bool isMute;			// True if muted
+
+static bool isRomajiInput = true;
+
+extern void winkbd_set_romajimode(bool);
 
 static void sys_cmd(MENUID id) {
 
@@ -38,6 +46,22 @@ static void sys_cmd(MENUID id) {
 			pccore_cfgupdate();
 			pccore_reset();
 			break;
+
+		case MID_MUTE:	// Mute processing
+			if (!isMute) {	// Mute it because it is not muted
+				waveOutGetVolume(NULL, &mute_before_vol);	// Save volume value before mute
+				waveOutSetVolume(NULL, 0);					// Set volume to 0
+				isMute = true;
+			} else {		// Restore the value before muting
+				waveOutSetVolume(NULL, mute_before_vol);	// Set to the saved volume value
+				isMute = false;
+			}
+		break;
+
+		case MID_ROMAJI:	// Romaji input
+			isRomajiInput = !isRomajiInput;
+			winkbd_set_romajimode(isRomajiInput);
+		break;
 
 		case MID_CONFIG:
 			menudlg_create(DLGCFG_WIDTH, DLGCFG_HEIGHT, mstr_cfg, dlgcfg_cmd);
@@ -456,6 +480,24 @@ static void sys_cmd(MENUID id) {
 													mstr_about, dlgabout_cmd);
 			break;
 
+		case MID_QUICKSAVE_1:
+		case MID_QUICKSAVE_2:
+		case MID_QUICKSAVE_3:
+		case MID_QUICKSAVE_4:
+		case MID_QUICKSAVE_5: {
+				quicksave_save(id - MID_QUICKSAVE_1);
+			}
+			break;
+
+		case MID_QUICKLOAD_1:
+		case MID_QUICKLOAD_2:
+		case MID_QUICKLOAD_3:
+		case MID_QUICKLOAD_4:
+		case MID_QUICKLOAD_5: {
+				quicksave_load(id - MID_QUICKLOAD_1);
+			}
+			break;
+			
 #if defined(MENU_TASKMINIMIZE)
 		case SID_MINIMIZE:
 			taskmng_minimize();
@@ -481,6 +523,12 @@ BOOL sysmenu_create(void) {
 	if (menusys_create(s_main, sys_cmd, MICON_NP2, str_np2)) {
 		goto smcre_err;
 	}
+
+	// Muteで起動する (2024/5/8)
+	waveOutGetVolume(NULL, &mute_before_vol);	// Mute前のボリューム値を退避
+	waveOutSetVolume(NULL, 0);					// ボリュームを0にする
+	isMute = true;
+
 #if defined(SUPPORT_SOFTKBD)
 	menusys_setstyle(MENUSTYLE_BOTTOM);
 #endif
@@ -500,6 +548,9 @@ void sysmenu_destroy(void) {
 BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 
 	BYTE	b;
+
+	menusys_setcheck(MID_MUTE, (isMute == true));
+	menusys_setcheck(MID_ROMAJI, (isRomajiInput == true));
 
 	menusys_setcheck(MID_DISPSYNC, (np2cfg.DISPSYNC & 1));
 	menusys_setcheck(MID_RASTER, (np2cfg.RASTER & 1));
@@ -565,3 +616,12 @@ BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 	return(menusys_open(x, y));
 }
 
+// Switch between normal keyboard and mouse key mode
+//   type = 0 : Normal
+//   type = 3 : Mouse key
+void keymode_change(int type) {
+	if (type == 0 || type == 3) {
+		np2cfg.KEY_MODE = type;
+		keystat_resetjoykey();
+	}
+}
