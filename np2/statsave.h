@@ -34,6 +34,19 @@ struct TagStatFlagEntry
 };
 typedef struct TagStatFlagEntry SFENTRY;
 
+#define QUICKSAVE_SLOTS 10
+
+typedef struct {
+	OEMCHAR	fdd0[MAX_PATH];
+	OEMCHAR	fdd1[MAX_PATH];
+	OEMCHAR	hdd[MAX_PATH];
+	UINT16 year;
+	UINT16 month;
+	UINT16 day;
+	UINT16 hour;
+	UINT16 minute;
+} QS_METAINFO;
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -46,6 +59,8 @@ void statflag_seterr(STFLAGH sfh, const OEMCHAR *str);
 int statsave_save(const OEMCHAR *filename);
 int statsave_check(const OEMCHAR *filename, OEMCHAR *buf, int size);
 int statsave_load(const OEMCHAR *filename);
+
+int statsave_read_meta(const OEMCHAR *filename, QS_METAINFO *meta);
 
 #ifdef __cplusplus
 }

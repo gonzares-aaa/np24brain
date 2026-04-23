@@ -105,6 +105,8 @@ typedef struct {
 #define	PROC2NUM(a, b)		proc2num(&(a), (b), sizeof(b)/sizeof(PROCTBL))
 #define	NUM2PROC(a, b)		num2proc(&(a), (b), sizeof(b)/sizeof(PROCTBL))
 
+QS_METAINFO qs_meta;
+
 #include "statsave.tbl"
 
 
@@ -1189,12 +1191,54 @@ static int flagcheck_veronly(STFLAGH sfh, const SFENTRY *tbl) {
 
 // ----
 
+// ============================================
+// メタデータ処理・どこでもセーブ本体
+// ============================================
+
+int statsave_read_meta(const OEMCHAR *filename, QS_METAINFO *meta) {
+	SFFILEH sffh;
+	int ret = STATFLAG_FAILURE;
+	BOOL done = FALSE;
+	BOOL found_meta = FALSE;
+
+	ZeroMemory(meta, sizeof(QS_METAINFO));
+	sffh = statflag_open(filename, NULL, 0);
+	if (sffh == NULL) return STATFLAG_FAILURE;
+
+	ret = statflag_readsection(sffh);
+	if ((ret != STATFLAG_SUCCESS) || (memcmp(sffh->sfh.hdr.index, np2tbl[0].index, 10))) {
+		statflag_close(sffh);
+		return STATFLAG_FAILURE;
+	}
+
+	while((!done) && (ret != STATFLAG_FAILURE)) {
+		ret |= statflag_readsection(sffh);
+		if (!memcmp(sffh->sfh.hdr.index, "QS_META   ", 10)) {
+			statflag_read(&sffh->sfh, meta, sizeof(QS_METAINFO));
+			found_meta = TRUE;
+			done = TRUE;
+		}
+		else if (!memcmp(sffh->sfh.hdr.index, "TERMINATE ", 10)) {
+			done = TRUE;
+		}
+	}
+	statflag_close(sffh);
+	
+	if (!found_meta) return STATFLAG_FAILURE;
+	return ret;
+}
+
 int statsave_save(const OEMCHAR *filename) {
 
 	SFFILEH		sffh;
 	int			ret;
 const SFENTRY	*tbl;
 const SFENTRY	*tblterm;
+
+	_SYSTIME	tm;
+	UINT		ftype;
+	int			ro;
+	const OEMCHAR	*path;
 
 	sffh = statflag_create(filename);
 	if (sffh == NULL) {
@@ -1203,9 +1247,30 @@ const SFENTRY	*tblterm;
 
 	SNDCSEC_ENTER;
 
+	// === メタデータの生成 (変数にデータを入れるだけでOK) ===
+	ZeroMemory(&qs_meta, sizeof(QS_METAINFO));
+
+	path = fdd_getfileex(0, &ftype, &ro);
+	if (path && path[0]) file_cpyname(qs_meta.fdd0, path, NELEMENTS(qs_meta.fdd0));
+	
+	path = fdd_getfileex(1, &ftype, &ro);
+	if (path && path[0]) file_cpyname(qs_meta.fdd1, path, NELEMENTS(qs_meta.fdd1));
+
+	path = sxsi_getfilename(0x00);
+	if (path && path[0]) file_cpyname(qs_meta.hdd, path, NELEMENTS(qs_meta.hdd));
+
+	timemng_gettime(&tm);
+	qs_meta.year = tm.year;
+	qs_meta.month = tm.month;
+	qs_meta.day = tm.day;
+	qs_meta.hour = tm.hour;
+	qs_meta.minute = tm.minute;
+	// === ここまでメタデータ ===
+
 	ret = STATFLAG_SUCCESS;
 	tbl = np2tbl;
 	tblterm = tbl + NELEMENTS(np2tbl);
+
 	while(tbl < tblterm) {
 		ret |= statflag_createsection(sffh, tbl);
 		switch(tbl->type) {

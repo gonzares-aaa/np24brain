@@ -480,21 +480,21 @@ static void sys_cmd(MENUID id) {
 													mstr_about, dlgabout_cmd);
 			break;
 
-		case MID_QUICKSAVE_1:
-		case MID_QUICKSAVE_2:
-		case MID_QUICKSAVE_3:
-		case MID_QUICKSAVE_4:
-		case MID_QUICKSAVE_5: {
-				quicksave_save(id - MID_QUICKSAVE_1);
-			}
+		// --- Quick Save 処理 ---
+		case MID_QUICKSAVE_1: case MID_QUICKSAVE_2: case MID_QUICKSAVE_3:
+		case MID_QUICKSAVE_4: case MID_QUICKSAVE_5: case MID_QUICKSAVE_6:
+		case MID_QUICKSAVE_7: case MID_QUICKSAVE_8: case MID_QUICKSAVE_9:
+		case MID_QUICKSAVE_10: 
+			quicksave_do_save_with_dialog(id - MID_QUICKSAVE_1, NULL);
 			break;
 
-		case MID_QUICKLOAD_1:
-		case MID_QUICKLOAD_2:
-		case MID_QUICKLOAD_3:
-		case MID_QUICKLOAD_4:
-		case MID_QUICKLOAD_5: {
-				quicksave_load(id - MID_QUICKLOAD_1);
+		// --- Quick Load 処理 ---
+		case MID_QUICKLOAD_1: case MID_QUICKLOAD_2: case MID_QUICKLOAD_3:
+		case MID_QUICKLOAD_4: case MID_QUICKLOAD_5: case MID_QUICKLOAD_6:
+		case MID_QUICKLOAD_7: case MID_QUICKLOAD_8: case MID_QUICKLOAD_9:
+		case MID_QUICKLOAD_10:
+			if (quicksave_do_load_with_dialog(id - MID_QUICKLOAD_1, NULL)) {
+				update |= SYS_UPDATECFG | SYS_UPDATEOSCFG;
 			}
 			break;
 			
