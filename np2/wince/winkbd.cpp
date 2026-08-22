@@ -225,6 +225,7 @@ void winkbd_init_keymaps() {
 
 void winkbd_set_romajimode(bool mode) {
 	g_RomajiMode = mode;
+	g_KanaMode = (np2oscfg.KANA_SW != 0); /* np2oscfg の値と同期 */
 	romaji_clear(); // モードが切り替わった瞬間に、入力途中の文字を完全に破棄する
 }
 	
@@ -255,7 +256,8 @@ void winkbd_keydown(WPARAM wParam, LPARAM lParam) {
 	// ★カナロックの同期処理
 	if (data == 0x72) {
 		if ((lParam & 0x40000000) == 0) {
-			g_KanaMode = !g_KanaMode;
+			np2oscfg.KANA_SW ^= 1;               /* フラグを反転 */
+			g_KanaMode = (np2oscfg.KANA_SW != 0);
 			romaji_clear(); 
 		}
 	}

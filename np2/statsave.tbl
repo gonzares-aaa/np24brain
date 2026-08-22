@@ -147,5 +147,6 @@ static const SFENTRY np2tbl[] = {
 	{"HOSTDRV",		0,	STATFLAG_HDRV,	NULL,			0},
 #endif
 	{"QS_META   ",	0,	STATFLAG_BIN,	&qs_meta,		sizeof(qs_meta)},
+	{"NP2OSCFG  ",	0,	STATFLAG_BIN,	&np2oscfg,		sizeof(NP2OSCFG)},
 	{"TERMINATE",	0,	STATFLAG_TERM,	NULL,			0}};
 

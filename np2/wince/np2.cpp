@@ -37,6 +37,7 @@
 #include	"menumbox.h"
 #include	"sysmenu.h"
 #include	"softkbd.h"
+#include	"mousemng.h"	/* í«â¡ */
 
 // ÅöÉçÅ[É}éöì¸óÕëŒâû Ç±Ç±Ç©ÇÁí«â¡
 #include "romaji.h"
@@ -203,6 +204,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 				if (menuvram) {
 					menubase_moving(LOWORD(lParam), HIWORD(lParam), 0);
 				}
+				else if (np2oscfg.MOUSE_SW) {
+					/* Åöí«â¡: Ç±Ç∑Ç¡ÇΩà⁄ìÆó ÇîΩâf */
+					mousemng_touchmove((SINT16)LOWORD(lParam), (SINT16)HIWORD(lParam));
+				}
 			}
 			break;
 
@@ -216,6 +221,17 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 					softkbd_down(LOWORD(lParam), HIWORD(lParam));
 #endif
 				}
+				else if (np2oscfg.MOUSE_SW) {
+					mousemng_touchdown((SINT16)LOWORD(lParam), (SINT16)HIWORD(lParam));
+				}
+			}
+			else {
+				if (menuvram) {
+					menubase_close();
+				}
+				else {
+					sysmenu_menuopen(0, LOWORD(lParam), HIWORD(lParam));
+				}
 			}
 			break;
 
@@ -226,6 +242,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 #endif
 				if (menuvram) {
 					menubase_moving(LOWORD(lParam), HIWORD(lParam), 2);
+				}
+				else if (np2oscfg.MOUSE_SW) {
+					mousemng_touchup();
 				}
 				else if (scrnmng_ismenu(lParam)) {
 					sysmenu_menuopen(0, LOWORD(lParam), HIWORD(lParam));
@@ -372,6 +391,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPreInst,
 
 	inputmng_init();
 	keystat_initialize();
+	mousemng_initialize();	/* Åöí«â¡ */
 
 //	if (!hPreInst) {
 		np2.style = CS_HREDRAW | CS_VREDRAW;

@@ -27,12 +27,10 @@
 #include	"sysmenu.res"
 #include	"sysmenu.str"
 #include	"quicksave.h"
+#include	"mousemng.h"
+#include	"romaji.h"
 
-// Mute Sound
 DWORD mute_before_vol;	// Volume before mute
-bool isMute;			// True if muted
-
-static bool isRomajiInput = true;
 
 extern void winkbd_set_romajimode(bool);
 
@@ -48,19 +46,22 @@ static void sys_cmd(MENUID id) {
 			break;
 
 		case MID_MUTE:	// Mute processing
-			if (!isMute) {	// Mute it because it is not muted
+			if (!np2oscfg.MUTE_SW) {	// Mute it because it is not muted
 				waveOutGetVolume(NULL, &mute_before_vol);	// Save volume value before mute
 				waveOutSetVolume(NULL, 0);					// Set volume to 0
-				isMute = true;
 			} else {		// Restore the value before muting
-				waveOutSetVolume(NULL, mute_before_vol);	// Set to the saved volume value
-				isMute = false;
+				if (mute_before_vol != 0) {
+					waveOutSetVolume(NULL, mute_before_vol);	// Set to the saved volume value
+				}
 			}
+			np2oscfg.MUTE_SW ^= 1;
+			update |= SYS_UPDATEOSCFG;
 		break;
 
 		case MID_ROMAJI:	// Romaji input
-			isRomajiInput = !isRomajiInput;
-			winkbd_set_romajimode(isRomajiInput);
+			np2oscfg.ROMAJI_SW ^= 1;
+			update |= SYS_UPDATEOSCFG;
+			winkbd_set_romajimode((np2oscfg.ROMAJI_SW & 1));
 		break;
 
 		case MID_CONFIG:
@@ -213,6 +214,11 @@ static void sys_cmd(MENUID id) {
 			update |= SYS_UPDATEOSCFG;
 			break;
 #endif
+
+		case MID_MOUSE:
+			np2oscfg.MOUSE_SW ^= 1;
+			update |= SYS_UPDATEOSCFG;
+			break;
 
 		case MID_KEY:
 			np2cfg.KEY_MODE = 0;
@@ -495,6 +501,25 @@ static void sys_cmd(MENUID id) {
 		case MID_QUICKLOAD_10:
 			if (quicksave_do_load_with_dialog(id - MID_QUICKLOAD_1, NULL)) {
 				update |= SYS_UPDATECFG | SYS_UPDATEOSCFG;
+
+				/* 1. PC-98側のキー押下状態を解放 */
+				keystat_allrelease();
+
+				/* 2. ローマ字変換途中のバッファをクリア */
+				romaji_init();
+
+				/* 3. マウスのドラッグ蓄積値をリセット */
+				mousemng_initialize();
+
+				/* 4. 復元された ROMAJI_SW / KANA_SW に合わせてキーマップとカナ状態を再同期 */
+				winkbd_set_romajimode((np2oscfg.ROMAJI_SW & 1));
+
+				/* 5. 復元された MUTE_SW に合わせて音量を同期 */
+				if (np2oscfg.MUTE_SW) {
+					waveOutSetVolume(NULL, 0);
+				} else if (mute_before_vol != 0) {
+					waveOutSetVolume(NULL, mute_before_vol);
+				}
 			}
 			break;
 			
@@ -524,10 +549,13 @@ BOOL sysmenu_create(void) {
 		goto smcre_err;
 	}
 
-	// Muteで起動する (2024/5/8)
+	// Mute
 	waveOutGetVolume(NULL, &mute_before_vol);	// Mute前のボリューム値を退避
-	waveOutSetVolume(NULL, 0);					// ボリュームを0にする
-	isMute = true;
+	if (np2oscfg.MUTE_SW) {
+		waveOutSetVolume(NULL, 0);					// ボリュームを0にする
+	}
+
+	winkbd_set_romajimode((np2oscfg.ROMAJI_SW & 1));
 
 #if defined(SUPPORT_SOFTKBD)
 	menusys_setstyle(MENUSTYLE_BOTTOM);
@@ -549,8 +577,8 @@ BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 
 	BYTE	b;
 
-	menusys_setcheck(MID_MUTE, (isMute == true));
-	menusys_setcheck(MID_ROMAJI, (isRomajiInput == true));
+	menusys_setcheck(MID_MUTE, (np2oscfg.MUTE_SW & 1));
+	menusys_setcheck(MID_ROMAJI, (np2oscfg.ROMAJI_SW & 1));
 
 	menusys_setcheck(MID_DISPSYNC, (np2cfg.DISPSYNC & 1));
 	menusys_setcheck(MID_RASTER, (np2cfg.RASTER & 1));
@@ -572,6 +600,10 @@ BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 	menusys_setcheck(MID_BTN2, (b == 2));
 #endif
 
+	/* マウス機能ON/OFFのグレーアウトを解除し、ON/OFF状態をチェックに反映 */
+	menusys_setenable(MID_MOUSE, TRUE);
+	menusys_setcheck(MID_MOUSE, (np2oscfg.MOUSE_SW & 1));
+	
 	b = np2cfg.KEY_MODE;
 	menusys_setcheck(MID_KEY, (b == 0));
 	menusys_setcheck(MID_JOY1, (b == 1));

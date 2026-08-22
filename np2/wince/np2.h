@@ -15,6 +15,10 @@ typedef struct {
 #endif
 
 	UINT8	jastsnd;
+	BYTE	MOUSE_SW;		/* マウス機能ON/OFFフラグ */
+	BYTE	MUTE_SW;		/* Mute機能ON/OFFフラグ */
+	BYTE	ROMAJI_SW;		/* ローマ字入力ON/OFFフラグ */
+	BYTE	KANA_SW;		/* カナ入力モードON/OFFフラグ */
 } NP2OSCFG;
 
 

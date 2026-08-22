@@ -384,6 +384,9 @@ static const PFTBL iniitem[] = {
 	PFVAL("pbindbtn", PFTYPE_UINT8,		&np2oscfg.bindbtn),
 #endif
 	PFVAL("jast_snd", PFTYPE_BOOL,		&np2oscfg.jastsnd),
+	PFVAL("Mouse_sw", PFTYPE_BOOL,		&np2oscfg.MOUSE_SW),
+	PFVAL("Mute_sw", PFTYPE_BOOL,		&np2oscfg.MUTE_SW),
+	PFVAL("Romaji_sw", PFTYPE_BOOL,		&np2oscfg.ROMAJI_SW),
 };
 
 
