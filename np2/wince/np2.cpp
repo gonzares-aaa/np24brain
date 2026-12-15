@@ -212,6 +212,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 			break;
 
 		case WM_LBUTTONDOWN:
+			if ((menuvram == NULL) &&
+				(scrnmng_statustap(lParam) == SUCCESS)) {
+				sysmenu_togglemute();
+				break;
+			}
 			if (scrnmng_mousepos(&lParam) == SUCCESS) {
 				if (menuvram) {
 					menubase_moving(LOWORD(lParam), HIWORD(lParam), 1);

@@ -14,6 +14,9 @@ static const OEMCHAR str_harddisk[] = OEMTEXT("HDD");
 static const OEMCHAR str_sasi1[] = OEMTEXT("SASI1");
 static const OEMCHAR str_sasi2[] = OEMTEXT("SASI2");
 static const OEMCHAR str_open[] = OEMTEXT("Open...");
+#if defined(SUPPORT_BRAINSTATUS)
+static const OEMCHAR str_hist[] = OEMTEXT("(history)");
+#endif	// defined(SUPPORT_BRAINSTATUS)
 static const OEMCHAR str_eject[] = OEMTEXT("Eject");
 static const OEMCHAR str_remove[] = OEMTEXT("Remove");
 
@@ -51,6 +54,11 @@ static const OEMCHAR str_mousekey[] = OEMTEXT("Mouse-Key");
 static const OEMCHAR str_mecshift[] = OEMTEXT("mechanical SHIFT");
 static const OEMCHAR str_mecctrl[] = OEMTEXT("mechanical CTRL");
 static const OEMCHAR str_mecgrph[] = OEMTEXT("mechanical GRPH");
+#if defined(SUPPORT_BRAINSTATUS)
+static const OEMCHAR str_curkeys[] = OEMTEXT("Cursor keys");
+static const OEMCHAR str_ckcursor[] = OEMTEXT("Cursor");
+static const OEMCHAR str_cktenkey[] = OEMTEXT("Tenkey");
+#endif
 #if 0
 static const OEMCHAR str_f12mouse[] = OEMTEXT("F12 = Mouse");
 static const OEMCHAR str_f12copy[] = OEMTEXT("F12 = Copy");
@@ -159,21 +167,53 @@ static const MSYSITEM s_emu[] = {
 
 static const MSYSITEM s_fdd1[] = {
 		{str_open,			NULL,		MID_FDD1OPEN,		0},
+#if defined(SUPPORT_BRAINSTATUS)
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_hist,			NULL,		MID_FDD1HIST_1,		0},
+		{str_hist,			NULL,		MID_FDD1HIST_2,		0},
+		{str_hist,			NULL,		MID_FDD1HIST_3,		0},
+		{str_hist,			NULL,		MID_FDD1HIST_4,		0},
+		{str_hist,			NULL,		MID_FDD1HIST_5,		0},
+#endif	// defined(SUPPORT_BRAINSTATUS)
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_eject,			NULL,		MID_FDD1EJECT,		MENU_DELETED}};
 
 static const MSYSITEM s_fdd2[] = {
 		{str_open,			NULL,		MID_FDD2OPEN,		0},
+#if defined(SUPPORT_BRAINSTATUS)
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_hist,			NULL,		MID_FDD2HIST_1,		0},
+		{str_hist,			NULL,		MID_FDD2HIST_2,		0},
+		{str_hist,			NULL,		MID_FDD2HIST_3,		0},
+		{str_hist,			NULL,		MID_FDD2HIST_4,		0},
+		{str_hist,			NULL,		MID_FDD2HIST_5,		0},
+#endif	// defined(SUPPORT_BRAINSTATUS)
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_eject,			NULL,		MID_FDD2EJECT,		MENU_DELETED}};
 
 static const MSYSITEM s_sasi1[] = {
 		{str_open,			NULL,		MID_SASI1OPEN,		0},
+#if defined(SUPPORT_BRAINSTATUS)
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_hist,			NULL,		MID_SASI1HIST_1,		0},
+		{str_hist,			NULL,		MID_SASI1HIST_2,		0},
+		{str_hist,			NULL,		MID_SASI1HIST_3,		0},
+		{str_hist,			NULL,		MID_SASI1HIST_4,		0},
+		{str_hist,			NULL,		MID_SASI1HIST_5,		0},
+#endif	// defined(SUPPORT_BRAINSTATUS)
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_remove,		NULL,		MID_SASI1EJECT,		MENU_DELETED}};
 
 static const MSYSITEM s_sasi2[] = {
 		{str_open,			NULL,		MID_SASI2OPEN,		0},
+#if defined(SUPPORT_BRAINSTATUS)
+		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
+		{str_hist,			NULL,		MID_SASI2HIST_1,		0},
+		{str_hist,			NULL,		MID_SASI2HIST_2,		0},
+		{str_hist,			NULL,		MID_SASI2HIST_3,		0},
+		{str_hist,			NULL,		MID_SASI2HIST_4,		0},
+		{str_hist,			NULL,		MID_SASI2HIST_5,		0},
+#endif	// defined(SUPPORT_BRAINSTATUS)
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_remove,		NULL,		MID_SASI2EJECT,		MENU_DELETED}};
 
@@ -248,11 +288,20 @@ static const MSYSITEM s_bindbtn[] = {
 		{str_btn2,			NULL,		MID_BTN2,			MENU_DELETED}};
 #endif
 
+#if defined(SUPPORT_BRAINSTATUS)
+static const MSYSITEM s_curkeys[] = {
+		{str_ckcursor,		NULL,		MID_CKCURSOR,		0},
+		{str_cktenkey,		NULL,		MID_CKTENKEY,		MENU_DELETED}};
+#endif
+
 static const MSYSITEM s_keybd[] = {
 		{str_keyboard,		NULL,		MID_KEY,			0},
 		{str_joykey1,		NULL,		MID_JOY1,			0},
 		{str_joykey2,		NULL,		MID_JOY2,			0},
 		{str_mousekey,		NULL,		MID_MOUSEKEY,		0},
+#if defined(SUPPORT_BRAINSTATUS)
+		{str_curkeys,		s_curkeys,	MID_STATIC,			0},
+#endif
 		{NULL,				NULL,		MID_STATIC,			MENU_SEPARATOR},
 		{str_mecshift,		NULL,		MID_XSHIFT,			0},
 		{str_mecctrl,		NULL,		MID_XCTRL,			0},

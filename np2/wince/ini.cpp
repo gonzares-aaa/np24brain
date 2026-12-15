@@ -387,6 +387,9 @@ static const PFTBL iniitem[] = {
 	PFVAL("Mouse_sw", PFTYPE_BOOL,		&np2oscfg.MOUSE_SW),
 	PFVAL("Mute_sw", PFTYPE_BOOL,		&np2oscfg.MUTE_SW),
 	PFVAL("Romaji_sw", PFTYPE_BOOL,		&np2oscfg.ROMAJI_SW),
+#if defined(SUPPORT_BRAINSTATUS)
+	PFVAL("Cursor_sw", PFTYPE_BOOL,		&np2oscfg.CURSOR_SW),
+#endif
 };
 
 

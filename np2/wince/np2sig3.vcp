@@ -6090,6 +6090,17 @@ DEP_CPP_QUICK=\
 # End Source File
 # Begin Source File
 
+SOURCE=.\history.cpp
+DEP_CPP_HISTO=\
+	"..\common.h"\
+	".\dosio.h"\
+	".\history.h"\
+	".\np2.h"\
+	".\wce\compiler.h"\
+	
+# End Source File
+# Begin Source File
+
 SOURCE=.\romaji.c
 DEP_CPP_ROMAJ=\
 	".\romaji.h"\

@@ -1,3 +1,12 @@
+/*
+ * The Brain build (np2sig3, 800x480) is identified by the combination
+ * of defines it already has: GX frame buffer, VGA size and no
+ * software keyboard (the PocketPC VGA build has SUPPORT_SOFTKBD).
+ * No extra project define is added for the status display / history.
+ */
+#if defined(GX_DLL) && defined(SIZE_VGA) && !defined(SUPPORT_SOFTKBD)
+#define	SUPPORT_BRAINSTATUS
+#endif
 
 typedef struct {
 	UINT8	NOWAIT;
@@ -19,6 +28,9 @@ typedef struct {
 	BYTE	MUTE_SW;		/* Mute機能ON/OFFフラグ */
 	BYTE	ROMAJI_SW;		/* ローマ字入力ON/OFFフラグ */
 	BYTE	KANA_SW;		/* カナ入力モードON/OFFフラグ */
+#if defined(SUPPORT_BRAINSTATUS)
+	BYTE	CURSOR_SW;		/* cursor keys: 0 = tenkey, 1 = cursor */
+#endif
 } NP2OSCFG;
 
 

@@ -20,6 +20,10 @@
 #include	"menusys.h"
 #include	"sysmenu.h"
 #include	"filesel.h"
+#include	"dosio.h"
+#include	"scrndraw.h"
+#include	"history.h"
+#include	"menumbox.h"
 #include	"dlgcfg.h"
 #include	"dlgscr.h"
 #include	"dlgabout.h"
@@ -34,6 +38,64 @@ DWORD mute_before_vol;	// Volume before mute
 
 extern void winkbd_set_romajimode(bool);
 
+#if defined(SUPPORT_BRAINSTATUS)
+// Brain: release every key code the navigation cluster can
+// produce, so switching Cursor/Tenkey never leaves a key held.
+static const UINT8 curkeycodes[] = {
+	0x43, 0x4b, 0x46, 0x48, 0x44, 0x4c, 0x42, 0x4a,	// tenkey
+	0x3a, 0x3d, 0x3b, 0x3c, 0x35, 0x36, 0x3e, 0x3f};	// cursor etc.
+
+static void curkey_release(void) {
+
+	UINT	i;
+
+	for (i = 0; i < NELEMENTS(curkeycodes); i++) {
+		keystat_forcerelease(curkeycodes[i]);
+	}
+}
+#endif
+
+void sysmenu_togglemute(void) {
+
+	if (!np2oscfg.MUTE_SW) {	// Mute it because it is not muted
+		waveOutGetVolume(NULL, &mute_before_vol);	// Save volume value before mute
+		waveOutSetVolume(NULL, 0);					// Set volume to 0
+	} else {	// Restore the value before muting
+		if (mute_before_vol != 0) {
+			waveOutSetVolume(NULL, mute_before_vol);	// Set to the saved volume value
+		}
+	}
+	np2oscfg.MUTE_SW ^= 1;
+	sysmng_update(SYS_UPDATEOSCFG);
+#if defined(SUPPORT_BRAINSTATUS)
+	scrndraw_redraw();
+#endif	// defined(SUPPORT_BRAINSTATUS)
+}
+
+#if defined(SUPPORT_BRAINSTATUS)
+static void history_select(int kind, int idx) {
+
+	const OEMCHAR	*path;
+
+	path = history_get(kind, idx);
+	if (path == NULL) {
+		return;
+	}
+	if (file_attr(path) == -1) {
+		menumbox(OEMTEXT("File not found."), OEMTEXT("History"),
+												MBOX_OK | MBOX_ICONEXCLAME);
+		history_remove(kind, idx);
+		return;
+	}
+	if (kind < HISTORY_SASI1) {
+		diskdrv_setfdd((REG8)kind, path, 0);
+	}
+	else {
+		diskdrv_setsxsi((REG8)(kind - HISTORY_SASI1), path);
+	}
+}
+#endif	// defined(SUPPORT_BRAINSTATUS)
+
 static void sys_cmd(MENUID id) {
 
 	UINT	update;
@@ -46,23 +108,39 @@ static void sys_cmd(MENUID id) {
 			break;
 
 		case MID_MUTE:	// Mute processing
-			if (!np2oscfg.MUTE_SW) {	// Mute it because it is not muted
-				waveOutGetVolume(NULL, &mute_before_vol);	// Save volume value before mute
-				waveOutSetVolume(NULL, 0);					// Set volume to 0
-			} else {		// Restore the value before muting
-				if (mute_before_vol != 0) {
-					waveOutSetVolume(NULL, mute_before_vol);	// Set to the saved volume value
-				}
-			}
-			np2oscfg.MUTE_SW ^= 1;
-			update |= SYS_UPDATEOSCFG;
-		break;
+			sysmenu_togglemute();
+			break;
 
 		case MID_ROMAJI:	// Romaji input
 			np2oscfg.ROMAJI_SW ^= 1;
 			update |= SYS_UPDATEOSCFG;
 			winkbd_set_romajimode((np2oscfg.ROMAJI_SW & 1));
+#if defined(SUPPORT_BRAINSTATUS)
+			scrndraw_redraw();
+#endif	// defined(SUPPORT_BRAINSTATUS)
 		break;
+
+#if defined(SUPPORT_BRAINSTATUS)
+		case MID_FDD1HIST_1: case MID_FDD1HIST_2: case MID_FDD1HIST_3:
+		case MID_FDD1HIST_4: case MID_FDD1HIST_5:
+			history_select(HISTORY_FDD1, id - MID_FDD1HIST_1);
+			break;
+
+		case MID_FDD2HIST_1: case MID_FDD2HIST_2: case MID_FDD2HIST_3:
+		case MID_FDD2HIST_4: case MID_FDD2HIST_5:
+			history_select(HISTORY_FDD2, id - MID_FDD2HIST_1);
+			break;
+
+		case MID_SASI1HIST_1: case MID_SASI1HIST_2: case MID_SASI1HIST_3:
+		case MID_SASI1HIST_4: case MID_SASI1HIST_5:
+			history_select(HISTORY_SASI1, id - MID_SASI1HIST_1);
+			break;
+
+		case MID_SASI2HIST_1: case MID_SASI2HIST_2: case MID_SASI2HIST_3:
+		case MID_SASI2HIST_4: case MID_SASI2HIST_5:
+			history_select(HISTORY_SASI2, id - MID_SASI2HIST_1);
+			break;
+#endif	// defined(SUPPORT_BRAINSTATUS)
 
 		case MID_CONFIG:
 			menudlg_create(DLGCFG_WIDTH, DLGCFG_HEIGHT, mstr_cfg, dlgcfg_cmd);
@@ -225,6 +303,20 @@ static void sys_cmd(MENUID id) {
 			keystat_resetjoykey();
 			update |= SYS_UPDATECFG;
 			break;
+
+#if defined(SUPPORT_BRAINSTATUS)
+		case MID_CKCURSOR:
+			np2oscfg.CURSOR_SW = 1;
+			curkey_release();
+			update |= SYS_UPDATEOSCFG;
+			break;
+
+		case MID_CKTENKEY:
+			np2oscfg.CURSOR_SW = 0;
+			curkey_release();
+			update |= SYS_UPDATEOSCFG;
+			break;
+#endif
 
 		case MID_JOY1:
 			np2cfg.KEY_MODE = 1;
@@ -544,6 +636,9 @@ BOOL sysmenu_create(void) {
 	if (menubase_create() != SUCCESS) {
 		goto smcre_err;
 	}
+#if defined(SUPPORT_BRAINSTATUS)
+	history_init();
+#endif	// defined(SUPPORT_BRAINSTATUS)
 	menuicon_regist(MICON_NP2, &np2icon);
 	if (menusys_create(s_main, sys_cmd, MICON_NP2, str_np2)) {
 		goto smcre_err;
@@ -579,6 +674,30 @@ BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 
 	menusys_setcheck(MID_MUTE, (np2oscfg.MUTE_SW & 1));
 	menusys_setcheck(MID_ROMAJI, (np2oscfg.ROMAJI_SW & 1));
+#if defined(SUPPORT_BRAINSTATUS)
+	{
+		int		k;
+		int		i;
+		MENUID	base;
+
+		for (k = 0; k < HISTORY_KINDS; k++) {
+			base = (MENUID)((k == HISTORY_FDD1) ? MID_FDD1HIST_1
+					: (k == HISTORY_FDD2) ? MID_FDD2HIST_1
+					: (k == HISTORY_SASI1) ? MID_SASI1HIST_1
+					: MID_SASI2HIST_1);
+			for (i = 0; i < HISTORY_MAX; i++) {
+				if (i < history_count(k)) {
+					menusys_settext((MENUID)(base + i),
+							file_getname(history_get(k, i)));
+					menusys_sethide((MENUID)(base + i), 0);
+				}
+				else {
+					menusys_sethide((MENUID)(base + i), 1);
+				}
+			}
+		}
+	}
+#endif	// defined(SUPPORT_BRAINSTATUS)
 
 	menusys_setcheck(MID_DISPSYNC, (np2cfg.DISPSYNC & 1));
 	menusys_setcheck(MID_RASTER, (np2cfg.RASTER & 1));
@@ -609,6 +728,10 @@ BOOL sysmenu_menuopen(UINT menutype, int x, int y) {
 	menusys_setcheck(MID_JOY1, (b == 1));
 	menusys_setcheck(MID_JOY2, (b == 2));
 	menusys_setcheck(MID_MOUSEKEY, (b == 3));
+#if defined(SUPPORT_BRAINSTATUS)
+	menusys_setcheck(MID_CKCURSOR, (np2oscfg.CURSOR_SW != 0));
+	menusys_setcheck(MID_CKTENKEY, (np2oscfg.CURSOR_SW == 0));
+#endif
 	b = np2cfg.XSHIFT;
 	menusys_setcheck(MID_XSHIFT, (b & 1));
 	menusys_setcheck(MID_XCTRL, (b & 2));

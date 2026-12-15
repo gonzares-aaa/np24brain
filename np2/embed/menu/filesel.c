@@ -14,6 +14,9 @@
 #include "pccore.h"
 #include "fdd/diskdrv.h"
 #include "fdd/fddfile.h"
+#if defined(GX_DLL) && defined(SIZE_VGA) && !defined(SUPPORT_SOFTKBD)
+#include "history.h"
+#endif	/* Brain build only: FDD/HDD history */
 
 enum {
 	DID_FOLDER	= DID_USER,
@@ -402,6 +405,11 @@ void filesel_fdd(REG8 drv) {
 	if (drv < 4) {
 		if (selectfile(&fddprm, path, NELEMENTS(path), fdd_diskname(drv))) {
 			diskdrv_setfdd(drv, path, 0);
+#if defined(GX_DLL) && defined(SIZE_VGA) && !defined(SUPPORT_SOFTKBD)
+			if (drv < 2) {
+				history_record((int)drv, path);
+			}
+#endif	/* Brain build only */
 		}
 	}
 }
@@ -432,6 +440,11 @@ const FSELPRM	*prm;
 #endif
 	if ((prm) && (selectfile(prm, path, NELEMENTS(path), p))) {
 		diskdrv_setsxsi(drv, path);
+#if defined(GX_DLL) && defined(SIZE_VGA) && !defined(SUPPORT_SOFTKBD)
+		if (!(drv & 0x20)) {
+			history_record(HISTORY_SASI1 + (drv & 0x0f), path);
+		}
+#endif	/* Brain build only */
 	}
 }
 

@@ -2,6 +2,8 @@
 #include	<gx.h>
 #include	"bmpdata.h"
 #include	"scrnmng.h"
+#include	"np2.h"
+#include	"winkbd.h"
 #include	"scrndraw.h"
 #include	"vramhdl.h"
 #include	"menubase.h"
@@ -381,6 +383,10 @@ const UINT8		*a;
 	GXENDDRAW();
 }
 
+#if defined(SUPPORT_BRAINSTATUS)
+static void status_draw(const SCRNSURF *surf);
+#endif
+
 void scrnmng_surfunlock(const SCRNSURF *surf) {
 
 #if defined(SUPPORT_SOFTKBD)
@@ -401,6 +407,9 @@ void scrnmng_surfunlock(const SCRNSURF *surf) {
 				softkbd_paint(&vram, palcnv, TRUE);
 			}
 #endif
+#if defined(SUPPORT_BRAINSTATUS)
+			status_draw(surf);
+#endif
 			GXENDDRAW();
 		}
 		else {
@@ -410,6 +419,235 @@ void scrnmng_surfunlock(const SCRNSURF *surf) {
 		}
 	}
 }
+
+
+// ---- status display (SUPPORT_BRAINSTATUS): input state boxes + speaker mark
+// Drawn into the frame buffer margin below the game screen (like M88).
+// Glyphs are the same 16x16 dot font as M88 (Latin/digits: Nimbus Sans
+// Bold, kana: Noto Sans CJK Bold), so no OS font is involved.
+
+#if defined(SUPPORT_BRAINSTATUS)
+
+#define STATUSRGB(r, g, b) \
+	((UINT16)((((r) >> 3) << 11) | (((g) >> 2) << 5) | ((b) >> 3)))
+
+typedef struct {
+	UINT8	code;
+	UINT16	rows[16];
+} STATUSGLYPH;
+
+static const STATUSGLYPH statusglyphs[] = {
+	{ 0x31, { 0x0000, 0x0060, 0x00e0, 0x07e0, 0x07e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x00e0, 0x0000 } },	// 1
+	{ 0x32, { 0x0000, 0x07e0, 0x0ff0, 0x0e78, 0x1c38, 0x1c38, 0x0038, 0x0070, 0x00f0, 0x03c0, 0x0780, 0x0f00, 0x1ff0, 0x1ff8, 0x1ff8, 0x0000 } },	// 2
+	{ 0x33, { 0x0000, 0x07c0, 0x0fe0, 0x1ce0, 0x1c70, 0x0860, 0x00e0, 0x03c0, 0x01e0, 0x0070, 0x0070, 0x1c70, 0x1ef0, 0x0fe0, 0x07c0, 0x0000 } },	// 3
+	{ 0x41, { 0x0000, 0x0380, 0x07c0, 0x07c0, 0x07c0, 0x0ee0, 0x0ee0, 0x0ee0, 0x1c70, 0x1c70, 0x3ff0, 0x3ff8, 0x3838, 0x783c, 0x701c, 0x0000 } },	// A
+	{ 0x42, { 0x0000, 0x3fe0, 0x3ff0, 0x3ff0, 0x3838, 0x3838, 0x3ff0, 0x3fe0, 0x3ff0, 0x3838, 0x3838, 0x3838, 0x3ff8, 0x3ff0, 0x3fe0, 0x0000 } },	// B
+	{ 0x43, { 0x0000, 0x07e0, 0x0ff0, 0x1f78, 0x1c1c, 0x381c, 0x3800, 0x3800, 0x3800, 0x3800, 0x381c, 0x1c1c, 0x1e78, 0x0ff0, 0x07e0, 0x0000 } },	// C
+	{ 0x52, { 0x0000, 0x3ff0, 0x3ff8, 0x3ffc, 0x383c, 0x381c, 0x3838, 0x3ff8, 0x3ff0, 0x3ff8, 0x3838, 0x3838, 0x3838, 0x3838, 0x383c, 0x0000 } },	// R
+	{ 0x4f, { 0x0000, 0x07c0, 0x1ff0, 0x3ef8, 0x3838, 0x701c, 0x701c, 0x701c, 0x701c, 0x701c, 0x701c, 0x3838, 0x3ef8, 0x1ff0, 0x07c0, 0x0000 } },	// O
+	{ 0x4d, { 0x0000, 0x7c3e, 0x7c3e, 0x7c3e, 0x7c3e, 0x7e7e, 0x7e7e, 0x766e, 0x766e, 0x766e, 0x77ee, 0x73ce, 0x73ce, 0x73ce, 0x73ce, 0x0000 } },	// M
+	{ 0xb6, { 0x0000, 0x0e00, 0x0c00, 0x0c18, 0x1f98, 0xffdc, 0xfccc, 0x18ce, 0x18ce, 0x38c4, 0x30c0, 0x30c0, 0x71c0, 0xef80, 0x6780, 0x0000 } },	// ka
+	{ 0xc5, { 0x0000, 0x0600, 0x0600, 0x0790, 0x7fbc, 0x3e1e, 0x0c64, 0x1c60, 0x1860, 0x3860, 0x73f0, 0x267c, 0x067c, 0x07e4, 0x03c0, 0x0000 } },	// na
+};
+
+static int status_drawn = -1;
+
+static void status_putpixel(const SCRNSURF *surf, int x, int y, UINT16 col) {
+
+	UINT8	*p;
+
+	p = surf->ptr + (x * surf->xalign) + (y * surf->yalign);
+	*(UINT16 *)p = col;
+}
+
+static void status_fillrect(const SCRNSURF *surf, int x, int y,
+										int w, int h, UINT16 col) {
+
+	int		i;
+	int		j;
+
+	for (j = 0; j < h; j++) {
+		for (i = 0; i < w; i++) {
+			status_putpixel(surf, x + i, y + j, col);
+		}
+	}
+}
+
+static void status_line(const SCRNSURF *surf, int x0, int y0,
+										int x1, int y1, UINT16 col) {
+
+	int		dx;
+	int		dy;
+	int		sx;
+	int		sy;
+	int		err;
+	int		e2;
+
+	dx = (x1 > x0) ? (x1 - x0) : (x0 - x1);
+	dy = (y1 > y0) ? (y0 - y1) : (y1 - y0);
+	sx = (x0 < x1) ? 1 : -1;
+	sy = (y0 < y1) ? 1 : -1;
+	err = dx + dy;
+	while (1) {
+		status_putpixel(surf, x0, y0, col);
+		status_putpixel(surf, x0 + 1, y0, col);
+		status_putpixel(surf, x0, y0 + 1, col);
+		status_putpixel(surf, x0 + 1, y0 + 1, col);
+		if ((x0 == x1) && (y0 == y1)) {
+			break;
+		}
+		e2 = err * 2;
+		if (e2 >= dy) {
+			err += dy;
+			x0 += sx;
+		}
+		if (e2 <= dx) {
+			err += dx;
+			y0 += sy;
+		}
+	}
+}
+
+static void status_box(const SCRNSURF *surf, int x, int y,
+										UINT16 fill) {
+
+	status_fillrect(surf, x, y, 66, 30, fill);
+	status_fillrect(surf, x, y, 66, 2, STATUSRGB(170, 170, 170));
+	status_fillrect(surf, x, y + 28, 66, 2, STATUSRGB(170, 170, 170));
+	status_fillrect(surf, x, y, 2, 30, STATUSRGB(170, 170, 170));
+	status_fillrect(surf, x + 64, y, 2, 30, STATUSRGB(170, 170, 170));
+}
+
+static void status_text(const SCRNSURF *surf, int cx, int cy,
+										const char *str, UINT16 col) {
+
+	int		len;
+	int		totalw;
+	int		x0;
+	int		y0;
+	int		i;
+	int		g;
+	int		x;
+	int		y;
+const STATUSGLYPH	*gl;
+
+	len = 0;
+	while (str[len]) {
+		len++;
+	}
+	if (len == 0) {
+		return;
+	}
+	totalw = 16 + ((len - 1) * 15);
+	x0 = cx - (totalw / 2);
+	y0 = cy - 8;
+	for (i = 0; i < len; i++) {
+		gl = NULL;
+		for (g = 0; g < (int)NELEMENTS(statusglyphs); g++) {
+			if (statusglyphs[g].code == (UINT8)str[i]) {
+				gl = statusglyphs + g;
+				break;
+			}
+		}
+		if (gl == NULL) {
+			continue;
+		}
+		for (y = 0; y < 16; y++) {
+			for (x = 0; x < 16; x++) {
+				if (gl->rows[y] & (0x8000 >> x)) {
+					status_putpixel(surf, x0 + (i * 15) + x, y0 + y, col);
+				}
+			}
+		}
+	}
+}
+
+static int status_bandheight(void) {
+
+	return (int)gx_dp.cyHeight - (int)scrnmng.posy - scrnmng.height;
+}
+
+static void status_draw(const SCRNSURF *surf) {
+
+	int		state;
+	int		band;
+	int		boxty;
+	int		ix;
+	int		iy;
+	UINT16	spkcol;
+
+	if (scrnmng.rotate) {
+		return;
+	}
+	band = status_bandheight();
+	if (band < 32) {
+		return;
+	}
+	state = (winkbd_is_charswitch() ? 1 : 0)
+			| (np2oscfg.KANA_SW ? 2 : 0)
+			| (np2oscfg.ROMAJI_SW ? 4 : 0)
+			| (np2oscfg.MUTE_SW ? 8 : 0);
+	if (state == status_drawn) {
+		return;
+	}
+	status_drawn = state;
+	boxty = scrnmng.height + ((band - 30) / 2);
+
+	// band background
+	status_fillrect(surf, 0, scrnmng.height, scrnmng.width, band,
+											STATUSRGB(10, 10, 10));
+
+	// box1: ABC / 123 (character switch layer)
+	if (winkbd_is_charswitch()) {
+		status_box(surf, 0, boxty, STATUSRGB(170, 170, 170));
+		status_text(surf, 33, boxty + 15, "123", STATUSRGB(25, 25, 25));
+	}
+	else {
+		status_box(surf, 0, boxty, STATUSRGB(42, 42, 42));
+		status_text(surf, 33, boxty + 15, "ABC", STATUSRGB(235, 235, 235));
+	}
+
+	// box2: ROMA / kana (lit while kana locked)
+	if (np2oscfg.KANA_SW) {
+		status_box(surf, 74, boxty, STATUSRGB(170, 170, 170));
+		status_text(surf, 74 + 33, boxty + 15,
+				np2oscfg.ROMAJI_SW ? "ROMA" : "\xb6\xc5",
+				STATUSRGB(25, 25, 25));
+	}
+	else {
+		status_box(surf, 74, boxty, STATUSRGB(26, 26, 26));
+		status_text(surf, 74 + 33, boxty + 15,
+				np2oscfg.ROMAJI_SW ? "ROMA" : "\xb6\xc5",
+				STATUSRGB(120, 120, 120));
+	}
+
+	// speaker mark at the right end of the game screen
+	ix = scrnmng.width - 33;
+	iy = boxty;
+	spkcol = np2oscfg.MUTE_SW ? STATUSRGB(120, 120, 120)
+							   : STATUSRGB(200, 200, 200);
+	status_line(surf, ix + 5, iy + 12, ix + 12, iy + 12, spkcol);
+	status_line(surf, ix + 12, iy + 12, ix + 20, iy + 5, spkcol);
+	status_line(surf, ix + 20, iy + 5, ix + 20, iy + 26, spkcol);
+	status_line(surf, ix + 20, iy + 26, ix + 12, iy + 18, spkcol);
+	status_line(surf, ix + 12, iy + 18, ix + 5, iy + 18, spkcol);
+	status_line(surf, ix + 5, iy + 18, ix + 5, iy + 12, spkcol);
+	if (np2oscfg.MUTE_SW) {
+		// small x next to the speaker (same gray as the speaker)
+		status_line(surf, ix + 24, iy + 11, ix + 31, iy + 18,
+											STATUSRGB(120, 120, 120));
+		status_line(surf, ix + 31, iy + 11, ix + 24, iy + 18,
+											STATUSRGB(120, 120, 120));
+	}
+	else {
+		status_line(surf, ix + 22, iy + 10, ix + 27, iy + 15, spkcol);
+		status_line(surf, ix + 27, iy + 15, ix + 22, iy + 20, spkcol);
+		status_line(surf, ix + 25, iy + 7, ix + 31, iy + 15, spkcol);
+		status_line(surf, ix + 31, iy + 15, ix + 25, iy + 23, spkcol);
+	}
+}
+
+#endif	// defined(SUPPORT_BRAINSTATUS)
 
 
 // ---- for wince
@@ -444,6 +682,33 @@ BOOL scrnmng_mousepos(LPARAM *lp) {
 	return(SUCCESS);
 }
 
+BOOL scrnmng_statustap(LPARAM lp) {
+
+#if defined(SUPPORT_BRAINSTATUS)
+	UINT	x;
+	UINT	y;
+	int		band;
+
+	if (scrnmng.rotate) {
+		return(FAILURE);
+	}
+	band = status_bandheight();
+	if (band < 32) {
+		return(FAILURE);
+	}
+	x = LOWORD(lp) - scrnmng.posx;
+	y = HIWORD(lp) - scrnmng.posy;
+	if ((x >= (UINT)(scrnmng.width - 48)) && (x < (UINT)scrnmng.width) &&
+		(y >= (UINT)scrnmng.height) && (y < (UINT)(scrnmng.height + band))) {
+		return(SUCCESS);
+	}
+	return(FAILURE);
+#else
+	(void)lp;
+	return(FAILURE);
+#endif
+}
+
 void scrnmng_clear(BOOL logo) {
 
 	void	*bmp;
@@ -460,6 +725,9 @@ void scrnmng_clear(BOOL logo) {
 	if (logo) {
 		bmp = (void *)bmpdata_solvedata(nekop2_bmp);
 	}
+#if defined(SUPPORT_BRAINSTATUS)
+	status_drawn = -1;
+#endif
 	p = (UINT8 *)GXBEGINDRAW();
 	q = p;
 	y = gx_dp.cyHeight;

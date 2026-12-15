@@ -4,6 +4,7 @@
 #endif
 #include	"np2.h"
 #include	"winkbd.h"
+#include	"scrndraw.h"
 #include	"keystat.h"
 #include	<string.h> // memcpyを使用するために追加
 #include	"romaji.h"
@@ -223,6 +224,11 @@ void winkbd_init_keymaps() {
 	key106_mapC[0x50] = 0x4E; // P -> テンキー 0
 }
 
+int winkbd_is_charswitch(void) {
+
+	return g_CharSwitch ? 1 : 0;
+}
+
 void winkbd_set_romajimode(bool mode) {
 	g_RomajiMode = mode;
 	g_KanaMode = (np2oscfg.KANA_SW != 0); /* np2oscfg の値と同期 */
@@ -257,6 +263,9 @@ void winkbd_keydown(WPARAM wParam, LPARAM lParam) {
 	if (data == 0x72) {
 		if ((lParam & 0x40000000) == 0) {
 			np2oscfg.KANA_SW ^= 1;               /* フラグを反転 */
+#if defined(SUPPORT_BRAINSTATUS)
+			scrndraw_redraw();
+#endif
 			g_KanaMode = (np2oscfg.KANA_SW != 0);
 			romaji_clear(); 
 		}
@@ -281,8 +290,16 @@ void winkbd_keydown(WPARAM wParam, LPARAM lParam) {
 
 
 	if (data != NC) {
+#if defined(SUPPORT_BRAINSTATUS)
+		if ((!(lParam & 0x01000000)) &&
+				(key106ext[wParam & 0xff] != NC) &&
+				(!((np2oscfg.CURSOR_SW) &&
+					((wParam & 0xff) >= 0x21) &&
+					((wParam & 0xff) <= 0x28)))) {
+#else
 		if ((!(lParam & 0x01000000)) &&
 				(key106ext[wParam & 0xff] != NC)) {			// ver0.28
+#endif
 			keystat_senddata(0x70);							// PC/AT only!
 			data = key106ext[wParam & 0xff];
 		}
@@ -303,6 +320,9 @@ void winkbd_keyup(WPARAM wParam, LPARAM lParam) {
 //	文字切替キーのトグル処理
 	if ((wParam & 0xff) == 0x7A) {	// 0x7A = [文字切替]キー(第3世代Brainのみ)
 		g_CharSwitch = !g_CharSwitch;
+#if defined(SUPPORT_BRAINSTATUS)
+		scrndraw_redraw();
+#endif
 		romaji_clear(); // 文字切替が行われたら、入力途中の文字を破棄(キャンセル)する
 	}
 
@@ -319,8 +339,16 @@ void winkbd_keyup(WPARAM wParam, LPARAM lParam) {
 
 
 	if (data != NC) {
+#if defined(SUPPORT_BRAINSTATUS)
+		if ((!(lParam & 0x01000000)) &&
+				(key106ext[wParam & 0xff] != NC) &&
+				(!((np2oscfg.CURSOR_SW) &&
+					((wParam & 0xff) >= 0x21) &&
+					((wParam & 0xff) <= 0x28)))) {
+#else
 		if ((!(lParam & 0x01000000)) &&
 				(key106ext[wParam & 0xff] != NC)) {		// ver0.28
+#endif
 			keystat_senddata(0x70 | 0x80);				// PC/AT only
 			data = key106ext[wParam & 0xff];
 		}

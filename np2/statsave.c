@@ -457,6 +457,20 @@ static int flagsave_common(STFLAGH sfh, const SFENTRY *tbl) {
 
 static int flagload_common(STFLAGH sfh, const SFENTRY *tbl) {
 
+	// A smaller NP2OSCFG section comes from a state file saved
+	// before CURSOR_SW was appended to NP2OSCFG. Read what is
+	// there and fill the missing tail with zero, which selects
+	// the default (tenkey) for the appended field.
+	if ((sfh->hdr.size < tbl->arg2) &&
+		(!memcmp(tbl->index, "NP2OSCFG  ", 10))) {
+		int	ret;
+		ret = statflag_read(sfh, tbl->arg1, sfh->hdr.size);
+		if (ret == STATFLAG_SUCCESS) {
+			memset((BYTE *)tbl->arg1 + sfh->hdr.size, 0,
+					tbl->arg2 - sfh->hdr.size);
+		}
+		return(ret);
+	}
 	return(statflag_read(sfh, tbl->arg1, tbl->arg2));
 }
 
@@ -1176,6 +1190,12 @@ flcom_err1:
 static int flagcheck_versize(STFLAGH sfh, const SFENTRY *tbl) {
 
 	if ((sfh->hdr.ver == tbl->ver) && (sfh->hdr.size == tbl->arg2)) {
+		return(STATFLAG_SUCCESS);
+	}
+	// See flagload_common: a smaller NP2OSCFG section is converted.
+	if ((sfh->hdr.ver == tbl->ver) &&
+		(sfh->hdr.size < tbl->arg2) &&
+		(!memcmp(tbl->index, "NP2OSCFG  ", 10))) {
 		return(STATFLAG_SUCCESS);
 	}
 	return(STATFLAG_FAILURE);
