@@ -6,7 +6,7 @@ YUI氏作成の[Neko Project II](https://yui.ne.jp/np2/)をもとに、Brainの�
 ## ダウンロード
 
 実行ファイルは[Releases](https://github.com/gonzares-aaa/np24brain/releases)からダウンロードできます。
-zipには`AppMain.exe`だけが入っています。起動には、同じフォルダに`Index.din`、`AppMain.cfg`、`gx.dll`も必要です。
+zipには`AppMain.exe`、`Index.din`、`AppMain.cfg`、`Readme.html`、`make_AppMain_cfg.bat`が入っています。別途必要なのは`gx.dll`だけです（入手先はReadmeのインストール方法をご覧ください）。
 
 ## インストールと使い方
 
