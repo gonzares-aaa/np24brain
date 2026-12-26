@@ -162,18 +162,22 @@ Brainの矢印キーは、初期状態ではPC-98のテンキーの8・2・4・6
 起動時にロケールを日本語に変更していますが、日本語フォントのパッチまでは当てていないため、日本語フォントが文字化けします。これは、ceOpenerを一度起動→終了することで回避できます。
 
 ## インストール方法
-まずは、`AppMain.exe`をダウンロードし、Brainの`アプリ`フォルダ配下に適当なフォルダ名(例えば`NP2Brain`)でフォルダを作成し、そこに配置してください。
-あわせて、`Index.din`, `AppMain.cfg`ファイルも配置してください。
+まずは、zipファイルをダウンロードして解凍してください。中には`AppMain.exe`、`Index.din`、`AppMain.cfg`、`Readme.html`、`make_AppMain_cfg.bat`が入っています。
+Brainの`アプリ`フォルダ配下に適当なフォルダ名(例えば`NP2Brain`)でフォルダを作成し、`AppMain.exe`、`Index.din`、`AppMain.cfg`をそこに配置してください。
 BIOSなどのファイルは同じフォルダに配置すればOKです。
 
 あとは、辞書メニューの追加アプリから起動できます。
-このあたりの詳細は、[BrainWiki](https://brain.fandom.com/ja/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E8%B5%B7%E5%8B%95%E6%96%B9%E6%B3%95)に詳しく記載されていますので、そちらをご参照ください。
+このあたりの詳細は、[BrainWiki](https://brain.fandom.com/ja/wiki/%E3%82%A2%E3%83%97%E3%81%AE%E8%B5%B7%E5%8B%95%E6%96%B9%E6%B3%95)に詳しく記載されていますので、そちらをご参照ください。
 
 なお、`gx.dll`も必要なため、[こちらの記事](https://qiita.com/nekopro2/items/ae1dd0fe8e4ee0bc23ba)などを参考に配置してください。
 
+第4世代モデル（PW-SB5, 6, 7を除く）は非公式アプリの起動制限があるため、[exeopener v2](https://brain.fandom.com/ja/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E8%B5%B7%E5%8B%95%E6%96%B9%E6%B3%95)を使って起動してください。本体を`AppMain_.exe`に改名し、exeopener v2を`AppMain.exe`として同じフォルダに置く方式です。
+第5世代以降のモデルではWindows CEが搭載されていないため動作しません。
+
 ### ※高解像度モードで起動しない場合
-0バイトの`AppMain.cfg`を置いただけでは高解像度モードで起動しない場合があります。
-この場合は、PCにて`AppMain.cfg`をバイナリエディタで開き、
+同梱の0バイトの`AppMain.cfg`では高解像度モードで起動しない場合があります。
+この場合は、PCで`make_AppMain_cfg.bat`を実行してください。8バイトの`AppMain.cfg`が生成されますので、Brain側のファイルと差し替えてください。
+手作業で作る場合は、PCにて`AppMain.cfg`をバイナリエディタで開き、
 
 ```
 01 00 00 00 FF FF FF FF
@@ -196,7 +200,9 @@ Task Switcherをお使いの場合は、System Font Patcherを実行してくだ
 - 2026/12/04 カーソルキー／テンキーの切り替え機能を追加した
 
 ## 動作環境・ビルド方法
-* **ターゲットハードウェア:** SHARP Brain シリーズ 第3世代 (Windows CE 搭載モデル)
+* **ターゲットハードウェア:** SHARP Brain シリーズ 第3世代・第4世代 (Windows CE 搭載モデル)
+* 第4世代モデル（PW-SB5, 6, 7を除く）は非公式アプリの起動制限があるため、exeopener v2を使って起動してください
+* 第5世代以降のモデルではWindows CEが搭載されていないため動作しません
 * **開発環境:** Microsoft eMbedded Visual C++ 4.0 + Sigmarion III Windows CE 4.10 SDK 
 
 ## 著作権およびライセンスに関する注意事項 (Copyright & License)
